@@ -1,0 +1,98 @@
+/* Dark Industrial Theme for TriGun Electricals */
+
+:root {
+    --bg-obsidian: #070B12;
+    --bg-slate: #0E1522;
+    --bg-elevated: #141E30;
+    --accent-amber: #F59E0B;
+    --accent-cyan: #06B6D4;
+    --accent-emergency: #F43F5E;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+}
+
+/* Prevent horizontal scroll without breaking position: fixed headers on mobile */
+html,
+body {
+    overflow-x: clip;
+}
+
+/* Fixed top header wrapper lock for Chrome & iOS Safari */
+#tg-header-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 9999;
+    background: var(--bg-obsidian);
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+
+/* Subtle industrial grid overlay */
+.grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+/* Hero background photo with dark engineering overlay */
+.hero-section {
+    background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Crisp opaque glass navbar so scrolled text never bleeds through */
+.glass-nav {
+    background: rgba(7, 11, 18, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Service & detail card hover zoom + glow */
+.service-card,
+.detail-card {
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.service-card:hover,
+.detail-card:hover {
+    transform: translateY(-5px) scale(1.015);
+    border-color: rgba(245, 158, 11, 0.55);
+    box-shadow: 0 22px 40px -18px rgba(245, 158, 11, 0.24);
+}
+
+/* Gallery filter active button */
+.gallery-filter-btn.is-active {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: #070B12;
+    border-color: transparent;
+}
+
+/* Floating WhatsApp & 24x7 Call button polish */
+.floating-btn {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floating-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+}
+
+/* Smooth modal entrance */
+#quote-modal:not(.hidden) > div,
+#lightbox-modal:not(.hidden) > div {
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
