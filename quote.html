@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Free Quote | TriGun Electricals - Mohali, Chandigarh & Kharar</title>
+    <meta name="description" content="Request a free no-obligation quote from TriGun Electricals for house wiring, LT/HT control panels, IT cabling, and CCTV installation in Mohali, Chandigarh & Kharar.">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#070B12',
+                        slateCard: '#0E1522',
+                        slateElevated: '#141E30',
+                        amberPower: '#F59E0B',
+                        cyanTech: '#06B6D4',
+                        crimsonAlert: '#F43F5E',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body bg-obsidian text-slate-100 antialiased selection:bg-amberPower selection:text-obsidian min-h-screen flex flex-col">
+
+    <!-- Sticky Glass Navbar -->
+    <header class="glass-nav border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amberPower to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                        <span class="font-heading font-extrabold text-obsidian text-xl tracking-tighter">TG</span>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-2xl text-white leading-none block">TriGun</span>
+                        <span class="font-heading font-semibold text-[11px] tracking-[0.2em] text-amberPower uppercase">Electricals</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-4">
+                    <a href="index.html" class="text-sm font-medium text-slate-300 hover:text-amberPower transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Home
+                    </a>
+                    <a href="tel:+919877221196" class="hidden sm:flex bg-amberPower hover:bg-amber-400 text-obsidian px-4 py-2 rounded-xl font-heading font-bold text-sm transition items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> +91-98772-21196
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Quote Section -->
+    <main class="flex-grow py-14 sm:py-20 grid-pattern">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-2 bg-amberPower/10 border border-amberPower/30 px-4 py-1.5 rounded-full text-amberPower text-xs font-semibold uppercase tracking-wider mb-4">
+                    <i class="fa-solid fa-bolt"></i> Free No-Obligation Consultation
+                </span>
+                <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-white mb-4">
+                    Request a <span class="text-amberPower">Service Quote</span>
+                </h1>
+                <p class="text-slate-400">
+                    Share your electrical, control panel, IT cabling, or CCTV requirements. Our certified team serving Mohali, Chandigarh, Kharar &amp; Pan-India will respond quickly.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Quote Form -->
+                <div class="lg:col-span-7 bg-slateCard border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                    <form id="quote-page-form" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5">Select Service *</label>
+                            <select id="page-service-select" class="w-full px-4 py-3 bg-obsidian border border-amberPower/40 rounded-xl text-amberPower font-semibold focus:border-amberPower focus:outline-none">
+                                <option value="House / Building Wiring">House / Building Wiring</option>
+                                <option value="Control Panels">Control Panels (LT/HT)</option>
+                                <option value="IT & Network Services">IT &amp; Network Services</option>
+                                <option value="CCTV Camera Installation">CCTV Camera Installation</option>
+                                <option value="24x7 Emergency Repair">24x7 Emergency Repair</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-1.5">Full Name *</label>
+                                <input id="q-name" type="text" required placeholder="Enter your name" class="w-full px-4 py-3 bg-obsidian border border-white/15 rounded-xl text-white focus:border-amberPower focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-1.5">Phone Number *</label>
+                                <input id="q-phone" type="tel" required placeholder="+91-XXXXX-XXXXX" class="w-full px-4 py-3 bg-obsidian border border-white/15 rounded-xl text-white focus:border-amberPower focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-1.5">City / Area</label>
+                                <input id="q-city" type="text" placeholder="e.g. TDI Sector 119, Mohali" class="w-full px-4 py-3 bg-obsidian border border-white/15 rounded-xl text-white focus:border-amberPower focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-1.5">Property Type</label>
+                                <select id="q-property" class="w-full px-4 py-3 bg-obsidian border border-white/15 rounded-xl text-white focus:border-amberPower focus:outline-none">
+                                    <option>Residential / Home</option>
+                                    <option>Commercial / Office</option>
+                                    <option>Industrial / Factory</option>
+                                    <option>Bulk Building Contract</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5">Project / Work Details</label>
+                            <textarea id="q-details" rows="4" placeholder="Tell us about your wiring, panel, IT cabling, or CCTV requirement..." class="w-full px-4 py-3 bg-obsidian border border-white/15 rounded-xl text-white focus:border-amberPower focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button type="submit" class="w-full bg-amberPower hover:bg-amber-400 text-obsidian font-heading font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Quote Request
+                            </button>
+                            <button type="button" id="page-whatsapp-btn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> Send on WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Info Card -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-slateCard border border-white/10 rounded-2xl p-6">
+                        <h3 class="font-heading font-bold text-lg text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-headset text-amberPower"></i> Direct Contact
+                        </h3>
+                        <div class="space-y-3 text-sm text-slate-300">
+                            <p><i class="fa-solid fa-phone text-cyanTech mr-2"></i> General: <a href="tel:+919877221196" class="text-white font-semibold hover:text-amberPower">+91-98772-21196</a></p>
+                            <p><i class="fa-solid fa-phone-volume text-crimsonAlert mr-2"></i> 24x7 Emergency: <a href="tel:+919888115104" class="text-rose-300 font-semibold hover:underline">+91-98881-15104</a></p>
+                            <p><i class="fa-solid fa-envelope text-amberPower mr-2"></i> <a href="mailto:Trigunelectricals@gmail.com" class="hover:text-amberPower">Trigunelectricals@gmail.com</a></p>
+                            <p><i class="fa-solid fa-location-dot text-cyanTech mr-2"></i> B-31 Gateway City, TDI Sector 119, Mohali Airport Road</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-slateElevated to-slateCard border border-amberPower/30 rounded-2xl p-6">
+                        <h3 class="font-heading font-bold text-white mb-3">Why Request a Quote With Us?</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li><i class="fa-solid fa-check text-amberPower mr-2"></i>Free consultation &amp; site evaluation</li>
+                            <li><i class="fa-solid fa-check text-amberPower mr-2"></i>ISO-certified wiring &amp; safe components</li>
+                            <li><i class="fa-solid fa-check text-amberPower mr-2"></i>Certified local electricians &amp; IT engineers</li>
+                            <li><i class="fa-solid fa-check text-amberPower mr-2"></i>Priority AMC support for contract clients</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#05080E] text-slate-400 py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
+            <p class="font-heading font-bold text-white text-sm">TriGun Electricals</p>
+            <p>&copy; <span id="year"></span> TriGun Electricals. Mohali • Chandigarh • Kharar</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp & Call Buttons -->
+    <div class="fixed bottom-5 right-5 z-[95] flex flex-col gap-3 items-end">
+        <a href="tel:+919888115104" aria-label="Call 24x7 Emergency" class="floating-btn bg-crimsonAlert hover:bg-rose-500 text-white px-4 py-3 rounded-full shadow-2xl transition-all">
+            <i class="fa-solid fa-phone-volume text-lg animate-pulse"></i>
+        </a>
+        <a href="https://wa.me/919877221196?text=Hello%20TriGun%20Electricals%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="floating-btn bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full shadow-2xl transition-all">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- Self-contained JS for Quote Page -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Auto-select service from URL parameter (e.g. quote.html?service=Control+Panels)
+        const params = new URLSearchParams(window.location.search);
+        const requestedService = params.get('service');
+        const selectEl = document.getElementById('page-service-select');
+        if (requestedService && selectEl) {
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value.toLowerCase().includes(requestedService.toLowerCase())) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        // Handle Form Submit
+        document.getElementById('quote-page-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const service = selectEl.value;
+            alert(`Thank you! Your quote request for "${service}" has been received. TriGun Electricals will contact you shortly.`);
+            this.reset();
+        });
+
+        // Handle Direct WhatsApp Redirect
+        document.getElementById('page-whatsapp-btn').addEventListener('click', function() {
+            const service = selectEl.value;
+            const name = document.getElementById('q-name').value.trim() || 'Customer';
+            const phone = document.getElementById('q-phone').value.trim() || '';
+            const city = document.getElementById('q-city').value.trim() || '';
+            const property = document.getElementById('q-property').value;
+            const details = document.getElementById('q-details').value.trim() || '';
+
+            const msg =
+                `Hello TriGun Electricals,%0A*New Quote Request*%0A` +
+                `- *Service:* ${encodeURIComponent(service)}%0A` +
+                `- *Property:* ${encodeURIComponent(property)}%0A` +
+                `- *Name:* ${encodeURIComponent(name)}%0A` +
+                `- *Phone:* ${encodeURIComponent(phone)}%0A` +
+                `- *City/Area:* ${encodeURIComponent(city)}%0A` +
+                `- *Details:* ${encodeURIComponent(details)}`;
+
+            window.open(`https://wa.me/919877221196?text=${msg}`, '_blank', 'noopener,noreferrer');
+        });
+    </script>
+</body>
+</html>
