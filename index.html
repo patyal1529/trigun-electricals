@@ -156,14 +156,14 @@
                         </a>
                     </nav>
 
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden text-amberPower text-2xl w-11 h-11 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-700 active:bg-slate-800 focus:outline-none">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden text-amberPower text-2xl w-11 h-11 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-700 active:bg-slate-800 focus:outline-none" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Mobile Drawer Menu -->
-            <div id="mobile-menu" class="hidden lg:hidden bg-[#0F172A] border-t border-slate-800 px-4 pt-3 pb-5 space-y-2.5 shadow-2xl">
+            <div id="mobile-menu" class="hidden lg:hidden bg-[#0F172A] border-t border-slate-800 px-4 pt-3 pb-5 space-y-2.5 shadow-2xl max-h-[75vh] overflow-y-auto">
                 <a href="#home" class="block py-2 text-slate-200 hover:text-amberPower">Home</a>
                 <a href="#services" class="block py-2 text-slate-200 hover:text-amberPower">Services</a>
                 <a href="#detailed-solutions" class="block py-2 text-slate-200 hover:text-amberPower">Details</a>
@@ -930,29 +930,42 @@
             }, { passive: true });
         })();
 
-        // Reliable mobile hamburger drawer toggle for iPhone/Android browsers
+        // Bulletproof mobile hamburger drawer toggle (clones button to drop conflicting script.js listeners)
         (function () {
-            const btn = document.getElementById('mobile-menu-btn');
+            const oldBtn = document.getElementById('mobile-menu-btn');
             const menu = document.getElementById('mobile-menu');
-            if (!btn || !menu) return;
+            if (!oldBtn || !menu) return;
+
+            const btn = oldBtn.cloneNode(true);
+            oldBtn.parentNode.replaceChild(btn, oldBtn);
+
+            const icon = btn.querySelector('i');
+
+            function setDrawerState(isOpen) {
+                menu.classList.toggle('hidden', !isOpen);
+                btn.setAttribute('aria-expanded', String(isOpen));
+                if (icon) {
+                    icon.classList.toggle('fa-bars', !isOpen);
+                    icon.classList.toggle('fa-xmark', isOpen);
+                }
+            }
 
             btn.addEventListener('click', function (e) {
+                e.preventDefault();
                 e.stopPropagation();
-                const isHidden = menu.classList.toggle('hidden');
-                btn.setAttribute('aria-expanded', String(!isHidden));
+                const shouldOpen = menu.classList.contains('hidden');
+                setDrawerState(shouldOpen);
             });
 
             menu.querySelectorAll('a').forEach(function (link) {
                 link.addEventListener('click', function () {
-                    menu.classList.add('hidden');
-                    btn.setAttribute('aria-expanded', 'false');
+                    setDrawerState(false);
                 });
             });
 
             document.addEventListener('click', function (e) {
                 if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
-                    menu.classList.add('hidden');
-                    btn.setAttribute('aria-expanded', 'false');
+                    setDrawerState(false);
                 }
             });
         })();
