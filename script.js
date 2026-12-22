@@ -54,19 +54,10 @@ document.addEventListener('DOMContentLoaded', () => {
         yearEl.textContent = new Date().getFullYear();
     }
 
-    // 2. Mobile navigation drawer toggle
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        mobileMenu.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-    }
+    // Mobile drawer toggle is handled by the inline iOS-safe script in index.html
+    // to avoid conflicting listeners or display overrides.
 
-    // 3. Gallery category filtering
+    // 2. Gallery category filtering
     const filterBtns = document.querySelectorAll('.gallery-filter-btn');
     const galleryItems = document.querySelectorAll('.gallery-item');
 
@@ -74,10 +65,10 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             filterBtns.forEach((b) => {
                 b.classList.remove('is-active');
-                b.classList.add('bg-slateCard', 'text-slate-300');
+                b.classList.add('bg-[#111827]', 'text-slate-300');
             });
             btn.classList.add('is-active');
-            btn.classList.remove('bg-slateCard', 'text-slate-300');
+            btn.classList.remove('bg-[#111827]', 'text-slate-300');
 
             const filter = btn.getAttribute('data-filter');
             galleryItems.forEach((item) => {
@@ -87,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Lightbox modal (Gallery image preview)
+    // 3. Lightbox modal (Gallery image preview)
     const lightboxModal = document.getElementById('lightbox-modal');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCaption = document.getElementById('lightbox-caption');
@@ -117,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Request Quote popup modal controls
+    // 4. Request Quote popup modal controls
     const quoteModal = document.getElementById('quote-modal');
     const quoteClose = document.getElementById('quote-modal-close');
     const quoteForm = document.getElementById('quote-modal-form');
@@ -182,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Direct WhatsApp quote redirect with pre-filled details
+    // Direct WhatsApp quote redirect with clean line breaks (no double encoding)
     if (whatsappBtn) {
         whatsappBtn.addEventListener('click', () => {
             const service = document.getElementById('modal-service-select')?.value || '';
@@ -191,19 +182,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const city = document.getElementById('modal-city')?.value.trim() || '';
             const details = document.getElementById('modal-details')?.value.trim() || '';
 
-            const message =
-                `Hello TriGun Electricals,%0A*New Quote Request*%0A` +
-                `- *Service:* ${encodeURIComponent(service)}%0A` +
-                `- *Name:* ${encodeURIComponent(name)}%0A` +
-                `- *Phone:* ${encodeURIComponent(phone)}%0A` +
-                `- *City/Area:* ${encodeURIComponent(city)}%0A` +
-                `- *Details:* ${encodeURIComponent(details)}`;
+            const lines = [
+                'Hello TriGun Electricals, *New Quote Request*',
+                service ? `- *Service:* ${service}` : '',
+                `- *Name:* ${name}`,
+                phone ? `- *Phone:* ${phone}` : '',
+                city ? `- *City/Area:* ${city}` : '',
+                details ? `- *Details:* ${details}` : '',
+            ].filter(Boolean);
 
+            const message = encodeURIComponent(lines.join('\n'));
             window.open(`https://wa.me/919877221196?text=${message}`, '_blank', 'noopener,noreferrer');
         });
     }
 
-    // 6. Main Contact Section form handler
+    // 5. Main Contact Section form handler
     const form = document.getElementById('contact-form');
     if (form) {
         form.addEventListener('submit', (e) => {
