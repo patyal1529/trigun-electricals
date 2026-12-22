@@ -1,12 +1,15 @@
-/* Dark Industrial Theme for TriGun Electricals */
+/* Dark Industrial Theme for TriGun Electricals (Punchy TriGun Logo Palette) */
 
 :root {
-    --bg-obsidian: #070B12;
-    --bg-slate: #0E1522;
-    --bg-elevated: #141E30;
-    --accent-amber: #F59E0B;
-    --accent-cyan: #06B6D4;
-    --accent-emergency: #F43F5E;
+    --bg-obsidian: #0B0F17;       /* Deep industrial dark base */
+    --bg-slate: #111827;          /* Dark slate alternate section */
+    --bg-elevated: #161F30;       /* Elevated dark card surface */
+    --accent-amber: #FF7A00;      /* Logo "Tri" & ring orange */
+    --accent-cyan: #1D2EA8;       /* Logo "Gun" cobalt/royal blue */
+    --accent-blue-glow: #3B82F6;  /* Readable cobalt highlight on dark */
+    --accent-emergency: #5C1814;  /* Logo lightning bolt maroon/crimson */
+    --accent-crimson-rim: #9E2A22;/* Sharp crimson border for 24x7 cues */
+    --text-primary: #F1F5F9;      /* Crisp light text for dark backgrounds */
     --border-subtle: rgba(148, 163, 184, 0.16);
 }
 
@@ -14,6 +17,19 @@
 html,
 body {
     overflow-x: clip;
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+}
+
+/* Layered dark industrial aura with stronger TriGun orange, cobalt & crimson glow */
+body.tg-logo-body {
+    background-color: #0B0F17;
+    background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 122, 0, 0.24), transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(29, 46, 168, 0.28), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(92, 24, 20, 0.22), transparent 48%),
+        linear-gradient(180deg, #0B0F17 0%, #0F172A 52%, #080C12 100%);
+    background-attachment: fixed;
 }
 
 /* Fixed top header wrapper lock for Chrome & iOS Safari */
@@ -24,51 +40,70 @@ body {
     right: 0;
     width: 100%;
     z-index: 9999;
-    background: var(--bg-obsidian);
+    background: rgba(11, 15, 23, 0.96);
+    border-bottom: 1px solid rgba(255, 122, 0, 0.22);
+    box-shadow: 0 10px 30px -15px rgba(29, 46, 168, 0.45);
     transform: translateZ(0);
     -webkit-transform: translateZ(0);
 }
 
-/* Subtle industrial grid overlay */
+/* Subtle dark industrial grid overlay with logo-tinted intersections */
 .grid-pattern {
     background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+        linear-gradient(to right, rgba(59, 130, 246, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 122, 0, 0.09) 1px, transparent 1px);
     background-size: 44px 44px;
 }
 
-/* Hero background photo with dark engineering overlay */
+/* Hero background photo with dark industrial overlay (handled in index.html) */
 .hero-section {
     background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1920&q=80');
     background-size: cover;
     background-position: center;
 }
 
-/* Crisp opaque glass navbar so scrolled text never bleeds through */
+/* Crisp dark glass navbar so scrolled text never bleeds through */
 .glass-nav {
-    background: rgba(7, 11, 18, 0.96);
+    background: linear-gradient(90deg, rgba(11, 15, 23, 0.96) 0%, rgba(15, 23, 42, 0.95) 60%, rgba(20, 29, 66, 0.95) 100%);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 }
 
-/* Service & detail card hover zoom + glow */
+/* Service & detail card hover zoom + TriGun orange & cobalt rim glow */
 .service-card,
 .detail-card {
+    background-color: #111827;
+    border-color: rgba(59, 130, 246, 0.16);
     transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .service-card:hover,
 .detail-card:hover {
     transform: translateY(-5px) scale(1.015);
-    border-color: rgba(245, 158, 11, 0.55);
-    box-shadow: 0 22px 40px -18px rgba(245, 158, 11, 0.24);
+    border-color: rgba(255, 122, 0, 0.78);
+    box-shadow:
+        0 22px 42px -16px rgba(255, 122, 0, 0.34),
+        0 0 0 1px rgba(29, 46, 168, 0.35);
 }
 
-/* Gallery filter active button */
+/* Gallery filter active button using TriGun brand gradient */
 .gallery-filter-btn.is-active {
-    background: linear-gradient(135deg, #F59E0B, #D97706);
-    color: #070B12;
+    background: linear-gradient(135deg, #FF7A00 0%, #1D2EA8 100%);
+    color: #FFFFFF;
     border-color: transparent;
+    box-shadow: 0 10px 24px -10px rgba(255, 122, 0, 0.55);
+}
+
+/* Brand accent helpers for optional use on badges/dividers */
+.tg-accent-bar {
+    height: 3px;
+    background: linear-gradient(90deg, #FF7A00 0%, #1D2EA8 65%, #5C1814 100%);
+}
+
+.tg-emergency-pill {
+    background-color: rgba(92, 24, 20, 0.55);
+    border: 1px solid var(--accent-crimson-rim);
+    box-shadow: 0 0 18px -6px rgba(158, 42, 34, 0.65);
 }
 
 /* Floating WhatsApp & 24x7 Call button polish */
