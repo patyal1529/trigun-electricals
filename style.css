@@ -1,16 +1,21 @@
-/* Dark Industrial Theme for TriGun Electricals (Punchy TriGun Logo Palette) */
+/* TriGun Electricals — Final Synced Stylesheet
+ * Soft Slate-Light Theme + Dark Header & Utility Bar + Alternating Dark/Light Cards + 3-Card Gallery Slider
+ */
 
 :root {
-    --bg-obsidian: #0B0F17;       /* Deep industrial dark base */
-    --bg-slate: #111827;          /* Dark slate alternate section */
-    --bg-elevated: #161F30;       /* Elevated dark card surface */
-    --accent-amber: #FF7A00;      /* Logo "Tri" & ring orange */
-    --accent-cyan: #1D2EA8;       /* Logo "Gun" cobalt/royal blue */
-    --accent-blue-glow: #3B82F6;  /* Readable cobalt highlight on dark */
-    --accent-emergency: #5C1814;  /* Logo lightning bolt maroon/crimson */
-    --accent-crimson-rim: #9E2A22;/* Sharp crimson border for 24x7 cues */
-    --text-primary: #F1F5F9;      /* Crisp light text for dark backgrounds */
-    --border-subtle: rgba(148, 163, 184, 0.16);
+    --bg-obsidian: #E9EEF4;          /* Soft slate-light page base */
+    --bg-slate: #DCE4EE;             /* Alternate section surface */
+    --bg-elevated: #FFFFFF;          /* Elevated card surface */
+    --bg-dark-card: #111827;         /* Alternating dark card surface */
+    --bg-dark-deep: #0B0F17;         /* Deep industrial dark sub-surface */
+    --accent-amber: #FF7A00;         /* Logo "Tri" & ring orange */
+    --accent-cyan: #1D2EA8;          /* Logo "Gun" cobalt/royal blue */
+    --accent-blue-glow: #3B82F6;     /* Readable cobalt highlight */
+    --accent-emergency: #5C1814;     /* Emergency maroon/crimson */
+    --accent-crimson-rim: #9E2A22;   /* Sharp crimson border */
+    --text-primary: #0F172A;         /* Primary dark ink */
+    --text-muted: #475569;           /* Secondary slate ink */
+    --border-subtle: rgba(15, 23, 42, 0.16);
 }
 
 /* Prevent horizontal scroll without breaking position: fixed headers on mobile */
@@ -21,18 +26,17 @@ body {
     color: var(--text-primary);
 }
 
-/* Layered dark industrial aura with stronger TriGun orange, cobalt & crimson glow */
+/* Layered soft slate-light aura */
 body.tg-logo-body {
-    background-color: #0B0F17;
+    background-color: #E9EEF4;
     background-image:
-        radial-gradient(circle at 12% 14%, rgba(255, 122, 0, 0.24), transparent 40%),
-        radial-gradient(circle at 86% 24%, rgba(29, 46, 168, 0.28), transparent 42%),
-        radial-gradient(circle at 50% 88%, rgba(92, 24, 20, 0.22), transparent 48%),
-        linear-gradient(180deg, #0B0F17 0%, #0F172A 52%, #080C12 100%);
+        radial-gradient(circle at 12% 14%, rgba(255, 122, 0, 0.12), transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(29, 46, 168, 0.12), transparent 42%),
+        linear-gradient(180deg, #F1F5F9 0%, #E9EEF4 55%, #DCE4EE 100%);
     background-attachment: fixed;
 }
 
-/* Fixed top header wrapper lock for Chrome & iOS Safari */
+/* Fixed top header locked DARK so TriGun logo & nav links stay crisp */
 #tg-header-wrapper {
     position: fixed;
     top: 0;
@@ -40,21 +44,75 @@ body.tg-logo-body {
     right: 0;
     width: 100%;
     z-index: 9999;
-    background: rgba(11, 15, 23, 0.96);
-    border-bottom: 1px solid rgba(255, 122, 0, 0.22);
-    box-shadow: 0 10px 30px -15px rgba(29, 46, 168, 0.45);
+    background: rgba(11, 15, 23, 0.97) !important;
+    border-bottom: 1px solid rgba(255, 122, 0, 0.28) !important;
+    box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.55) !important;
     transform: translateZ(0);
     -webkit-transform: translateZ(0);
 }
 
-/* Subtle dark industrial grid overlay with logo-tinted intersections */
+/* Top Utility Bar (Email, Address, Emergency) — Dark Industrial Lock */
+#tg-header-wrapper #top-utility-bar {
+    background: linear-gradient(90deg, #0B0F17 0%, #111827 65%, #131D42 100%) !important;
+    color: #F1F5F9 !important;
+    border-bottom: 1px solid rgba(255, 122, 0, 0.28) !important;
+}
+
+#tg-header-wrapper #top-utility-bar a,
+#tg-header-wrapper #top-utility-bar span,
+#tg-header-wrapper #top-utility-bar i {
+    color: #F1F5F9 !important;
+}
+
+#tg-header-wrapper #top-utility-bar a:hover {
+    color: #FF7A00 !important;
+}
+
+#tg-header-wrapper #top-utility-bar .fa-envelope,
+#tg-header-wrapper #top-utility-bar .fa-location-dot {
+    color: #FF7A00 !important;
+}
+
+#tg-header-wrapper #top-utility-bar .tg-emergency-pill,
+#tg-header-wrapper #top-utility-bar a[href^="tel:+919888115104"] {
+    color: #FECACA !important;
+}
+
+.glass-nav {
+    background: linear-gradient(90deg, rgba(11, 15, 23, 0.97) 0%, rgba(15, 23, 42, 0.96) 60%, rgba(20, 29, 66, 0.96) 100%) !important;
+    backdrop-filter: blur(11px);
+    -webkit-backdrop-filter: blur(11px);
+}
+
+#tg-header-wrapper nav a,
+#mobile-menu a {
+    color: #E2E8F0 !important;
+}
+
+#tg-header-wrapper nav a:hover,
+#mobile-menu a:hover {
+    color: #FF7A00 !important;
+}
+
+#tg-header-wrapper a[href^="tel:+919877221196"],
+#mobile-menu a[href^="tel:+919877221196"] {
+    color: #FFFFFF !important;
+}
+
+#mobile-menu {
+    background: #0F172A !important;
+    border-color: #1E293B !important;
+}
+
+/* Subtle grid overlay */
 .grid-pattern {
     background-image:
-        linear-gradient(to right, rgba(59, 130, 246, 0.09) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 122, 0, 0.09) 1px, transparent 1px);
+        linear-gradient(to right, rgba(29, 46, 168, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 122, 0, 0.06) 1px, transparent 1px);
     background-size: 44px 44px;
 }
-/* Hero background photo with soft blur (text stays crisp) */
+
+/* Hero keeps crisp white typography over controlled dark scrim */
 .hero-section {
     position: relative;
     overflow: hidden;
@@ -67,7 +125,7 @@ body.tg-logo-body {
     background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1920&q=80');
     background-size: cover;
     background-position: center;
-    filter: blur(1px) saturate(0.9) brightness(0.75);
+    filter: blur(1px) saturate(0.85) brightness(0.62);
     transform: scale(1.06);
     z-index: 0;
     pointer-events: none;
@@ -77,55 +135,300 @@ body.tg-logo-body {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(11, 15, 23, 0.78) 0%, rgba(11, 15, 23, 0.64) 55%, rgba(29, 46, 168, 0.25) 100%);
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.74) 58%, rgba(29, 46, 168, 0.38) 100%);
     z-index: 0;
     pointer-events: none;
 }
 
-/* Crisp dark glass navbar so scrolled text never bleeds through */
-.glass-nav {
-    background: linear-gradient(90deg, rgba(11, 15, 23, 0.96) 0%, rgba(15, 23, 42, 0.95) 60%, rgba(20, 29, 66, 0.95) 100%);
-    backdrop-filter: blur(11px);
-    -webkit-backdrop-filter: blur(11px);
+/* Section surfaces */
+#services,
+#gallery,
+#clients {
+    background: #EDF2F7 !important;
 }
-/* Service & detail card hover zoom + TriGun orange & cobalt rim glow */
+
+#detailed-solutions,
+#why-us,
+#contact {
+    background: #DCE4EE !important;
+}
+
+footer {
+    background: #CBD5E1 !important;
+    color: #334155 !important;
+    border-top-color: #94A3B8 !important;
+}
+
+/* Base Service & Detail Cards */
 .service-card,
 .detail-card {
-    background-color: #111827;
-    border-color: rgba(59, 130, 246, 0.16);
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border-color: #CBD5E1;
+    box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.28);
     transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .service-card:hover,
 .detail-card:hover {
-    transform: translateY(-5px) scale(1.015);
+    transform: translateY(-4px) scale(1.01);
     border-color: rgba(255, 122, 0, 0.78);
     box-shadow:
-        0 22px 42px -16px rgba(255, 122, 0, 0.34),
-        0 0 0 1px rgba(29, 46, 168, 0.35);
+        0 18px 34px -16px rgba(255, 122, 0, 0.26),
+        0 0 0 1px rgba(29, 46, 168, 0.22);
 }
 
-/* Gallery filter active button using TriGun brand gradient */
+/* Alternating Pattern 1: Detailed Solutions (Odd = Dark, Even = Light) */
+#detailed-solutions .detail-card:nth-child(odd) {
+    background-color: #111827 !important;
+    border-color: rgba(255, 122, 0, 0.35) !important;
+    color: #F1F5F9 !important;
+}
+
+#detailed-solutions .detail-card:nth-child(odd) h3 {
+    color: #FFFFFF !important;
+}
+
+#detailed-solutions .detail-card:nth-child(odd) p {
+    color: #CBD5E1 !important;
+}
+
+#detailed-solutions .detail-card:nth-child(odd) .bg-slate-50,
+#detailed-solutions .detail-card:nth-child(odd) .bg-\[\#0B0F17\] {
+    background-color: #0B0F17 !important;
+    border-color: rgba(59, 130, 246, 0.25) !important;
+    color: #E2E8F0 !important;
+}
+
+#detailed-solutions .detail-card:nth-child(even) {
+    background-color: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    color: #0F172A !important;
+}
+
+#detailed-solutions .detail-card:nth-child(even) h3 {
+    color: #0F172A !important;
+}
+
+#detailed-solutions .detail-card:nth-child(even) p {
+    color: #475569 !important;
+}
+
+/* Alternating Pattern 2: Why Choose Us (Left tiles light, Right stats card dark) */
+#why-us .bg-white.rounded-2xl.p-8,
+#why-us .bg-gradient-to-br {
+    background-color: #111827 !important;
+    border-color: rgba(255, 122, 0, 0.45) !important;
+    box-shadow: 0 18px 36px -18px rgba(2, 6, 23, 0.55) !important;
+}
+
+#why-us .bg-white.rounded-2xl.p-8 p,
+#why-us .bg-gradient-to-br p {
+    color: #CBD5E1 !important;
+}
+
+#why-us .bg-white.rounded-2xl.p-8 .border-b,
+#why-us .bg-gradient-to-br .border-b {
+    border-color: #1E293B !important;
+}
+
+/* Alternating Pattern 3: Contact (Left info cards light, Right form dark) */
+#contact form {
+    background-color: #111827 !important;
+    border-color: rgba(255, 122, 0, 0.35) !important;
+    box-shadow: 0 18px 36px -18px rgba(2, 6, 23, 0.55) !important;
+}
+
+#contact form h3,
+#contact form label {
+    color: #F8FAFC !important;
+}
+
+#contact form input,
+#contact form select,
+#contact form textarea {
+    background-color: #0B0F17 !important;
+    border-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+
+/* Alternating Pattern 4: Clients & OEM cards (keep logo boxes crisp white) */
+#clients .grid > div:nth-child(even) {
+    background-color: #F8FAFC !important;
+    border-color: #94A3B8 !important;
+}
+
+#clients .bg-white {
+    background-color: #FFFFFF !important;
+}
+
+/* Client & OEM Small Cards — Hover + Click/Active Zoom Effect */
+#clients .grid > div {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#clients .grid > div img {
+    transition: transform 0.28s ease;
+}
+
+#clients .grid > div:hover,
+#clients .grid > div:focus-visible {
+    transform: translateY(-3px) scale(1.025) !important;
+    border-color: rgba(255, 122, 0, 0.78) !important;
+    box-shadow:
+        0 16px 30px -14px rgba(255, 122, 0, 0.28),
+        0 0 0 1px rgba(29, 46, 168, 0.28) !important;
+}
+
+#clients .grid > div:active,
+#clients .grid > div.is-zoomed {
+    transform: scale(1.045) !important;
+    border-color: #FF7A00 !important;
+    box-shadow:
+        0 20px 36px -12px rgba(255, 122, 0, 0.38),
+        0 0 0 2px rgba(29, 46, 168, 0.42) !important;
+}
+
+#clients .grid > div:hover img,
+#clients .grid > div:active img,
+#clients .grid > div.is-zoomed img {
+    transform: scale(1.08);
+}
+
+/* Section headings & labels on soft-light backgrounds */
+section[id]:not(#home) h2,
+section[id]:not(#home) h3,
+section[id]:not(#home) h4,
+footer h4 {
+    color: #0F172A;
+}
+
+section[id]:not(#home) p,
+section[id]:not(#home) label,
+footer p {
+    color: #475569;
+}
+
+/* Gallery cards: uniform 4:3 alignment, left-inset protection & caption overlay */
+.gallery-item {
+    position: relative !important;
+    display: block !important;
+    aspect-ratio: 4 / 3 !important;
+    min-height: 240px !important;
+    overflow: hidden !important;
+}
+
+/* Keep filtered-out cards hidden regardless of slider display rules */
+#gallery-slider > .gallery-item.hidden,
+#gallery-slider > .gallery-item.is-filtered-out {
+    display: none !important;
+}
+
+.gallery-item > img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+.gallery-item:first-child > img {
+    object-position: left bottom !important;
+}
+
+.gallery-item > div {
+    position: relative !important;
+    z-index: 10 !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    background: linear-gradient(
+        to top,
+        rgba(2, 6, 23, 0.96) 0%,
+        rgba(2, 6, 23, 0.58) 34%,
+        rgba(2, 6, 23, 0) 72%
+    ) !important;
+    padding: 1.25rem 1.5rem 1.25rem 1.25rem !important;
+}
+
+.gallery-item h4 {
+    color: #FFFFFF !important;
+    line-height: 1.25 !important;
+    margin-top: 0.25rem !important;
+}
+
+/* Gallery 3-card horizontal slider */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+#gallery-slider > .gallery-item {
+    flex: 0 0 100% !important;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+    #gallery-slider > .gallery-item {
+        flex: 0 0 calc((100% - 1.5rem) / 2) !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #gallery-slider > .gallery-item {
+        flex: 0 0 calc((100% - 3rem) / 3) !important;
+    }
+}
+
+/* Filter buttons & slider arrows */
+.gallery-filter-btn:not(.is-active) {
+    background-color: #FFFFFF;
+    color: #334155;
+    border-color: #CBD5E1;
+}
+
 .gallery-filter-btn.is-active {
     background: linear-gradient(135deg, #FF7A00 0%, #1D2EA8 100%);
     color: #FFFFFF;
     border-color: transparent;
-    box-shadow: 0 10px 24px -10px rgba(255, 122, 0, 0.55);
+    box-shadow: 0 10px 24px -10px rgba(255, 122, 0, 0.45);
 }
 
-/* Brand accent helpers for optional use on badges/dividers */
+#gallery-prev,
+#gallery-next {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border-color: #CBD5E1;
+}
+
+/* Brand accents & emergency pills */
 .tg-accent-bar {
     height: 3px;
     background: linear-gradient(90deg, #FF7A00 0%, #1D2EA8 65%, #5C1814 100%);
 }
 
-.tg-emergency-pill {
-    background-color: rgba(92, 24, 20, 0.55);
-    border: 1px solid var(--accent-crimson-rim);
-    box-shadow: 0 0 18px -6px rgba(158, 42, 34, 0.65);
+#tg-header-wrapper .tg-emergency-pill {
+    background-color: rgba(92, 24, 20, 0.65);
+    color: #FECACA;
+    border: 1px solid #9E2A22;
 }
 
-/* Floating WhatsApp & 24x7 Call button polish */
+.tg-emergency-pill {
+    background-color: #FEF2F2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+    box-shadow: 0 4px 14px -8px rgba(185, 28, 28, 0.35);
+}
+
 .floating-btn {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -134,7 +437,7 @@ body.tg-logo-body {
     transform: translateY(-3px) scale(1.04);
 }
 
-/* Smooth modal entrance */
+/* Modals */
 #quote-modal:not(.hidden) > div,
 #lightbox-modal:not(.hidden) > div {
     animation: modalFadeIn 0.2s ease-out;

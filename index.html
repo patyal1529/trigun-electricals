@@ -61,12 +61,12 @@
             theme: {
                 extend: {
                     colors: {
-                        obsidian: '#0B0F17',
-                        slateCard: '#111827',
-                        slateElevated: '#161F30',
+                        obsidian: '#E9EEF4',
+                        slateCard: '#FFFFFF',
+                        slateElevated: '#DCE4EE',
                         amberPower: '#FF7A00',
                         cyanTech: '#1D2EA8',
-                        crimsonAlert: '#5C1814',
+                        crimsonAlert: '#991B1B',
                     },
                     fontFamily: {
                         heading: ['Poppins', 'sans-serif'],
@@ -82,27 +82,30 @@
         :root {
             --tg-orange: #FF7A00;
             --tg-blue: #1D2EA8;
-            --tg-crimson: #5C1814;
+            --tg-crimson: #991B1B;
         }
         /* Fallback top offset so desktop matches mobile utility bar height */
         @media (min-width: 640px) {
             body.tg-body-offset { padding-top: 124px !important; }
         }
         body.tg-logo-body {
-            background-color: #0B0F17;
+            background-color: #E9EEF4;
             background-image:
-                radial-gradient(circle at 12% 14%, rgba(255, 122, 0, 0.24), transparent 40%),
-                radial-gradient(circle at 86% 24%, rgba(29, 46, 168, 0.28), transparent 42%),
-                radial-gradient(circle at 50% 88%, rgba(92, 24, 20, 0.22), transparent 48%),
-                linear-gradient(180deg, #0B0F17 0%, #0F172A 52%, #080C12 100%);
+                radial-gradient(circle at 12% 14%, rgba(255, 122, 0, 0.12), transparent 40%),
+                radial-gradient(circle at 86% 24%, rgba(29, 46, 168, 0.12), transparent 42%),
+                linear-gradient(180deg, #F1F5F9 0%, #E9EEF4 55%, #DCE4EE 100%);
             background-attachment: fixed;
+        }
+        /* Guard filtered gallery cards against stylesheet display overrides */
+        #gallery-slider > .gallery-item.is-filtered-out {
+            display: none !important;
         }
     </style>
 </head>
-<body class="tg-body-offset tg-logo-body font-body text-slate-100 antialiased selection:bg-amberPower selection:text-white" style="padding-top: 132px;">
+<body class="tg-body-offset tg-logo-body font-body text-slate-900 antialiased selection:bg-amberPower selection:text-white" style="padding-top: 132px;">
 
-    <!-- Inline-locked Top Utility + Glass Navbar -->
-    <div id="tg-header-wrapper" style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 9999; background: rgba(11, 15, 23, 0.96);">
+    <!-- Inline-locked DARK Top Utility + Glass Navbar -->
+    <div id="tg-header-wrapper" style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 9999; background: rgba(11, 15, 23, 0.97);">
         <!-- Top Utility Bar (auto-hides smoothly on scroll) -->
         <div id="top-utility-bar" class="bg-[#111827] text-xs sm:text-sm py-2 px-4 border-b border-orange-500/20 transition-all duration-300 ease-in-out overflow-hidden" style="max-height: 120px; opacity: 1;">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-2">
@@ -144,7 +147,7 @@
                         </div>
                     </a>
 
-                    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
                         <a href="#home" class="hover:text-amberPower transition">Home</a>
                         <a href="#services" class="hover:text-amberPower transition">Services</a>
                         <a href="#detailed-solutions" class="hover:text-amberPower transition">Details</a>
@@ -182,63 +185,63 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero-section relative py-24 lg:py-32 overflow-hidden scroll-mt-[136px]">
-        <div class="absolute inset-0 bg-gradient-to-r from-[#0B0F17]/65 via-[#0B0F17]/68 to-[#1D2EA8]/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/65 to-blue-950/40"></div>
         <div class="absolute inset-0 grid-pattern"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-8">
-                    <div class="inline-flex items-center gap-2 bg-[#0B0F17]/85 backdrop-blur-sm border border-orange-400/50 px-4 py-1.5 rounded-full text-amberPower text-xs sm:text-sm font-semibold mb-6 shadow-md">
+                    <div class="inline-flex items-center gap-2 bg-slate-950/85 backdrop-blur-sm border border-orange-400/60 px-4 py-1.5 rounded-full text-amberPower text-xs sm:text-sm font-semibold mb-6 shadow-md">
                         <i class="fa-solid fa-bolt"></i>
                         <span>Powering Your World... Safely &amp; Smartly • Mohali, Chandigarh &amp; Panchkula and across India</span>
                     </div>
 
                     <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-white mb-6 drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)]">
-                        High-Reliability <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberPower via-[#FFA94D] to-blue-400">Electrical &amp; IT</span> Infrastructure
+                        High-Reliability <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberPower via-[#FFA94D] to-blue-300">Electrical &amp; Complete Infrastructure</span> Solutions
                     </h1>
 
-                    <p class="text-lg text-slate-200 mb-8 leading-relaxed max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
-                        Certified residential, commercial, and industrial electrical repair, ISO house &amp; building wiring, LT/HT control panels, structured network cabling, biometric access control, and CCTV contracts across Tricity and Pan-India.
+                    <p class="text-lg text-slate-100 mb-8 leading-relaxed max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+                        Specialized in all types of electrical panel manufacturing, industrial and commercial electrical installations, complete building wiring, structured networking cabling, CCTV surveillance, biometric access control, and professional cable tray &amp; trunking solutions.
                     </p>
 
-                    <div class="flex flex-wrap gap-2.5 mb-9 text-xs sm:text-sm font-medium text-slate-200">
-                        <span class="bg-[#111827]/95 border border-blue-500/35 px-3.5 py-1.5 rounded-lg"><i class="fa-solid fa-shield-check text-blue-400 mr-1.5"></i>ISO Certified Wires</span>
-                        <span class="bg-[#111827]/95 border border-orange-500/35 px-3.5 py-1.5 rounded-lg"><i class="fa-solid fa-file-invoice text-amberPower mr-1.5"></i>Free No-Obligation Quote</span>
-                        <span class="bg-[#111827]/95 border border-orange-500/35 px-3.5 py-1.5 rounded-lg"><i class="fa-solid fa-industry text-amberPower mr-1.5"></i>Pan-India Bulk Wiring</span>
-                        <span class="tg-emergency-pill text-red-200 px-3.5 py-1.5 rounded-lg"><i class="fa-solid fa-clock text-red-300 mr-1.5"></i>24x7 Dispatch</span>
+                    <div class="flex flex-wrap gap-2.5 mb-9 text-xs sm:text-sm font-medium text-white">
+                        <span class="bg-slate-900/90 border border-blue-400/40 px-3.5 py-1.5 rounded-lg"><i class="fa-solid fa-shield-check text-blue-300 mr-1.5"></i>ISO Certified Wires</span>
+                        <span class="bg-slate-900/90 border border-orange-400/40 px-3.5 py-1.5 rounded-lg"><i class="fa-solid fa-file-invoice text-amberPower mr-1.5"></i>Free No-Obligation Quote</span>
+                        <span class="bg-slate-900/90 border border-orange-400/40 px-3.5 py-1.5 rounded-lg"><i class="fa-solid fa-industry text-amberPower mr-1.5"></i>Pan-India Bulk Wiring</span>
+                        <span class="bg-red-900/90 border border-red-400/50 text-red-100 px-3.5 py-1.5 rounded-lg"><i class="fa-solid fa-clock text-red-200 mr-1.5"></i>24x7 Dispatch</span>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-4">
                         <a href="quote.html?service=House" class="bg-amberPower hover:bg-[#FF8F24] text-white font-heading font-bold px-8 py-4 rounded-xl text-center shadow-xl shadow-orange-500/30 transition cursor-pointer">
                             Get Free Consultation
                         </a>
-                        <a href="tel:+919888115104" class="tg-emergency-pill hover:bg-[#7A201A] text-red-100 font-heading font-bold px-8 py-4 rounded-xl text-center transition flex items-center justify-center gap-2">
+                        <a href="tel:+919888115104" class="bg-red-700 hover:bg-red-800 border border-red-400/40 text-white font-heading font-bold px-8 py-4 rounded-xl text-center transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-phone-volume"></i> Emergency: +91-98881-15104
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Dark Metric Panel -->
-                <div class="lg:col-span-4 bg-[#111827]/95 border border-blue-500/25 rounded-2xl p-6 sm:p-7 shadow-2xl">
-                    <p class="text-xs uppercase tracking-widest text-blue-400 font-semibold mb-4">Tricity Command Desk</p>
+                <!-- Right Metric Panel -->
+                <div class="lg:col-span-4 bg-white/95 border border-slate-300 rounded-2xl p-6 sm:p-7 shadow-xl">
+                    <p class="text-xs uppercase tracking-widest text-blue-800 font-semibold mb-4">Tricity Command Desk</p>
                     <div class="space-y-4">
-                        <div class="p-4 rounded-xl bg-[#0B0F17]/90 border border-orange-500/25 flex items-center justify-between">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-orange-500/25 flex items-center justify-between">
                             <div>
-                                <p class="text-xs text-slate-400">Surveillance Expertise</p>
-                                <p class="font-heading text-2xl font-extrabold text-white">5+ Years</p>
+                                <p class="text-xs text-slate-500">Surveillance Expertise</p>
+                                <p class="font-heading text-2xl font-extrabold text-slate-900">5+ Years</p>
                             </div>
                             <i class="fa-solid fa-video text-amberPower text-2xl"></i>
                         </div>
                         <div class="p-4 rounded-xl tg-emergency-pill flex items-center justify-between">
                             <div>
-                                <p class="text-xs text-red-200/80">Emergency Response</p>
-                                <p class="font-heading text-2xl font-extrabold text-red-200">24x7</p>
+                                <p class="text-xs text-red-700 font-medium">Emergency Response</p>
+                                <p class="font-heading text-2xl font-extrabold text-red-800">24x7</p>
                             </div>
-                            <i class="fa-solid fa-bolt-lightning text-red-300 text-2xl"></i>
+                            <i class="fa-solid fa-bolt-lightning text-red-700 text-2xl"></i>
                         </div>
-                        <div class="p-4 rounded-xl bg-[#0B0F17]/90 border border-blue-500/25">
-                            <p class="text-xs text-slate-400 mb-1">HQ &amp; Service Corridor</p>
-                            <p class="text-sm font-semibold text-slate-100">Mohali • Chandigarh • Panchkula</p>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-blue-500/20">
+                            <p class="text-xs text-slate-500 mb-1">HQ &amp; Service Corridor</p>
+                            <p class="text-sm font-semibold text-slate-900">Mohali • Chandigarh • Panchkula</p>
                         </div>
                     </div>
                 </div>
@@ -246,31 +249,31 @@
         </div>
     </section>
 
-    <!-- Services Overview Cards (01-06 Reference Layout in Dark Logo Theme) -->
-    <section id="services" class="py-20 bg-[#0B0F17]/85 border-t border-slate-800/90 scroll-mt-[136px]">
+    <!-- Services Overview Cards (01-06 using the 6 site execution photos) -->
+    <section id="services" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[136px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mb-12">
                 <span class="text-amberPower font-semibold tracking-widest uppercase text-xs">Core Capabilities</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
                     Our Core Services
                 </h2>
                 <div class="tg-accent-bar w-28 rounded-full mt-3"></div>
-                <p class="text-lg sm:text-xl italic text-slate-400 mt-2.5">
+                <p class="text-lg sm:text-xl italic text-slate-600 mt-2.5">
                     Comprehensive Electrical &amp; IT Infrastructure Solutions
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-                <a href="quote.html?service=Control" class="service-card group border rounded-2xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-900">
-                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80" alt="Electrical Panel Manufacturing PCC MCC APFC" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                <a href="quote.html?service=Control" class="service-card group border rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-200">
+                        <img src="assets/clients/electrical-panels.jpeg" alt="Electrical Panel Manufacturing PCC MCC APFC" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <h3 class="font-heading font-bold text-xl text-white leading-snug">
-                                <span class="text-amberPower mr-1.5">01.</span> Electrical Panel Manufacturing
+                            <h3 class="font-heading font-bold text-xl text-slate-900 leading-snug">
+                                <span class="text-amberPower mr-1.5">.</span> Electrical Panel Manufacturing
                             </h3>
-                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                                 All Types of Electrical, PCC, MCC, APFC &amp; Control Panels.
                             </p>
                         </div>
@@ -280,16 +283,16 @@
                     </div>
                 </a>
 
-                <a href="quote.html?service=House" class="service-card group border rounded-2xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-900">
-                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80" alt="Industrial and Commercial Electrical Works" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                <a href="quote.html?service=House" class="service-card group border rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-200">
+                        <img src="assets/clients/commercial-interior.jpeg" alt="Industrial and Commercial Electrical Works" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <h3 class="font-heading font-bold text-xl text-white leading-snug">
-                                <span class="text-amberPower mr-1.5">02.</span> Industrial &amp; Commercial Electrical Works
+                            <h3 class="font-heading font-bold text-xl text-slate-900 leading-snug">
+                                <span class="text-amberPower mr-1.5">.</span> Industrial &amp; Commercial Electrical Works
                             </h3>
-                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                                 Complete Electrical Installation, Power Distribution &amp; Wiring.
                             </p>
                         </div>
@@ -299,54 +302,54 @@
                     </div>
                 </a>
 
-                <a href="quote.html?service=IT" class="service-card group border rounded-2xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-900">
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80" alt="Structured IT and Networking Cabling" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                <a href="quote.html?service=IT" class="service-card group border rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-200">
+                        <img src="assets/clients/network-rack-dressing.jpeg" alt="Structured IT and Networking Cabling" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <h3 class="font-heading font-bold text-xl text-white leading-snug">
-                                <span class="text-blue-400 mr-1.5">03.</span> Structured IT &amp; Networking Cabling
+                            <h3 class="font-heading font-bold text-xl text-slate-900 leading-snug">
+                                <span class="text-blue-800 mr-1.5">.</span> Structured IT &amp; Networking Cabling
                             </h3>
-                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                                 LAN, Data Networking, Cable Laying &amp; Termination.
                             </p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 mt-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-800 mt-4">
                             Request Quote <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
                         </span>
                     </div>
                 </a>
 
-                <a href="quote.html?service=CCTV" class="service-card group border rounded-2xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-900">
-                        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=80" alt="ELV and Security Systems CCTV Access Control" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                <a href="quote.html?service=CCTV" class="service-card group border rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-200">
+                        <img src="assets/clients/cctv-access-control.jpeg" alt="ELV and Security Systems CCTV Access Control" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <h3 class="font-heading font-bold text-xl text-white leading-snug">
-                                <span class="text-blue-400 mr-1.5">04.</span> ELV &amp; Security Systems
+                            <h3 class="font-heading font-bold text-xl text-slate-900 leading-snug">
+                                <span class="text-blue-800 mr-1.5">.</span> ELV &amp; Security Systems
                             </h3>
-                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                                 CCTV, Access Control &amp; Low Voltage Cabling.
                             </p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 mt-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-800 mt-4">
                             Request Quote <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
                         </span>
                     </div>
                 </a>
 
-                <a href="quote.html?service=House" class="service-card group border rounded-2xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-900">
-                        <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=900&q=80" alt="Cable Tray and Trunking Installation" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                <a href="quote.html?service=House" class="service-card group border rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-200">
+                        <img src="assets/clients/cable-tray-trunking.jpeg" alt="Cable Tray and Trunking Installation" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <h3 class="font-heading font-bold text-xl text-white leading-snug">
-                                <span class="text-amberPower mr-1.5">05.</span> Cable Tray &amp; Trunking Installation
+                            <h3 class="font-heading font-bold text-xl text-slate-900 leading-snug">
+                                <span class="text-amberPower mr-1.5">.</span> Cable Tray &amp; Trunking Installation
                             </h3>
-                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                                 Cable Trays, Ladders, Conduits &amp; Trunking Solutions.
                             </p>
                         </div>
@@ -356,20 +359,20 @@
                     </div>
                 </a>
 
-                <a href="quote.html?service=IT" class="service-card group border rounded-2xl overflow-hidden flex flex-col shadow-lg">
-                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-900">
-                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80" alt="Electrical and IT Infrastructure Cabling" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                <a href="quote.html?service=IT" class="service-card group border rounded-2xl overflow-hidden flex flex-col">
+                    <div class="h-56 sm:h-64 overflow-hidden bg-slate-200">
+                        <img src="assets/clients/residential-execution.jpeg" alt="Electrical and IT Infrastructure Cabling" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <h3 class="font-heading font-bold text-xl text-white leading-snug">
-                                <span class="text-blue-400 mr-1.5">06.</span> Electrical &amp; IT Infrastructure Cabling
+                            <h3 class="font-heading font-bold text-xl text-slate-900 leading-snug">
+                                <span class="text-blue-800 mr-1.5">.</span> Electrical &amp; IT Infrastructure Cabling
                             </h3>
-                            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                                 Cable Routing, Dressing, Termination &amp; Testing.
                             </p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 mt-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-800 mt-4">
                             Request Quote <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
                         </span>
                     </div>
@@ -379,168 +382,127 @@
     </section>
 
     <!-- Full Document Specifications -->
-    <section id="detailed-solutions" class="py-20 bg-[#111827]/85 border-t border-slate-800/90 scroll-mt-[136px]">
+    <section id="detailed-solutions" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[136px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-blue-400 font-semibold tracking-widest uppercase text-xs">Technical Scope</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3">
+                <span class="text-blue-800 font-semibold tracking-widest uppercase text-xs">Technical Scope</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-3">
                     Complete Service Details
                 </h2>
-                <p class="text-slate-400">
+                <p class="text-slate-600">
                     Exact specifications for Mohali, Chandigarh, Panchkula, and Pan-India contracts.
                 </p>
             </div>
 
             <div class="space-y-8">
-                <div class="detail-card border rounded-2xl p-7 sm:p-8 shadow-md">
+                <div class="detail-card border rounded-2xl p-7 sm:p-8">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-                        <h3 class="font-heading text-2xl font-bold text-white flex items-center gap-3">
+                        <h3 class="font-heading text-2xl font-bold text-slate-900 flex items-center gap-3">
                             <i class="fa-solid fa-bolt text-amberPower"></i> Electricals Services &amp; Emergency Support
                         </h3>
-                        <a href="tel:+919888115104" class="inline-flex items-center gap-2 tg-emergency-pill text-red-200 text-sm font-bold px-4 py-2 rounded-xl hover:bg-[#7A201A] transition">
+                        <a href="tel:+919888115104" class="inline-flex items-center gap-2 tg-emergency-pill text-red-800 text-sm font-bold px-4 py-2 rounded-xl hover:bg-red-100 transition">
                             <i class="fa-solid fa-phone-volume"></i> +91-98881-15104
                         </a>
                     </div>
-                    <p class="text-slate-300 leading-relaxed mb-3">
+                    <p class="text-slate-700 leading-relaxed mb-3">
                         If you are looking for commercial or residential electrical services for electric repair or wiring in Mohali, Chandigarh, or Panchkula, you are at the right place. TriGun Electricals provides local certified electricians at very affordable prices.
                     </p>
-                    <p class="text-slate-400 leading-relaxed">
+                    <p class="text-slate-600 leading-relaxed">
                         Our engineers handle heavy or large appliances as well as urgent electrical emergencies. Call <strong class="text-amberPower">+91 98881-15104</strong> for immediate 24x7 resolution.
                     </p>
                 </div>
 
-                <div class="detail-card border rounded-2xl p-7 sm:p-8 shadow-md">
-                    <h3 class="font-heading text-2xl font-bold text-white flex items-center gap-3 mb-4">
+                <div class="detail-card border rounded-2xl p-7 sm:p-8">
+                    <h3 class="font-heading text-2xl font-bold text-slate-900 flex items-center gap-3 mb-4">
                         <i class="fa-solid fa-house-signal text-amberPower"></i> House / Building Wiring
                     </h3>
-                    <p class="text-slate-300 leading-relaxed mb-3">
+                    <p class="text-slate-700 leading-relaxed mb-3">
                         We deal in all types of electrical wiring, maintenance, and light fixture installation across commercial, residential, and industrial sectors with 24x7 certified electrician support.
                     </p>
-                    <p class="text-slate-400 leading-relaxed">
-                        Available for bulk and individual projects <strong class="text-white">anywhere in India</strong> using <strong class="text-amberPower">only ISO-certified quality wires</strong> so your property stays protected from short circuits and electrical hazards.
+                    <p class="text-slate-600 leading-relaxed">
+                        Available for bulk and individual projects <strong class="text-slate-900">anywhere in India</strong> using <strong class="text-amberPower">only ISO-certified quality wires</strong> so your property stays protected from short circuits and electrical hazards.
                     </p>
                 </div>
 
-                <div class="detail-card border rounded-2xl p-7 sm:p-8 shadow-md">
-                    <h3 class="font-heading text-2xl font-bold text-white flex items-center gap-3 mb-4">
+                <div class="detail-card border rounded-2xl p-7 sm:p-8">
+                    <h3 class="font-heading text-2xl font-bold text-slate-900 flex items-center gap-3 mb-4">
                         <i class="fa-solid fa-sliders text-amberPower"></i> LT / HT Control Panels
                     </h3>
-                    <p class="text-slate-300 leading-relaxed mb-5">
+                    <p class="text-slate-700 leading-relaxed mb-5">
                         TriGun Electricals designs and maintains all types of LT/HT electrical panels:
                     </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-200">
-                        <div class="bg-[#0B0F17] border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>MCC Panel</div>
-                        <div class="bg-[#0B0F17] border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>PCC Panel</div>
-                        <div class="bg-[#0B0F17] border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>Power Factor Control Panel</div>
-                        <div class="bg-[#0B0F17] border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>Fire Fighting Panel</div>
-                        <div class="bg-[#0B0F17] border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>VFD Controlled Panel</div>
-                        <div class="bg-[#0B0F17] border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>System / Application Automation</div>
-                        <div class="bg-[#0B0F17] border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>DOL Control Panel Board</div>
-                        <div class="bg-[#0B0F17] border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>Fully Automatic Star-Delta Panel</div>
-                        <div class="bg-[#0B0F17] border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>Metering Panel &amp; More</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-800">
+                        <div class="bg-slate-50 border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>MCC Panel</div>
+                        <div class="bg-slate-50 border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>PCC Panel</div>
+                        <div class="bg-slate-50 border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>Power Factor Control Panel</div>
+                        <div class="bg-slate-50 border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>Fire Fighting Panel</div>
+                        <div class="bg-slate-50 border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>VFD Controlled Panel</div>
+                        <div class="bg-slate-50 border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>System / Application Automation</div>
+                        <div class="bg-slate-50 border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>DOL Control Panel Board</div>
+                        <div class="bg-slate-50 border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>Fully Automatic Star-Delta Panel</div>
+                        <div class="bg-slate-50 border border-orange-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-check text-amberPower mr-2"></i>Metering Panel &amp; More</div>
                     </div>
                 </div>
 
-                <div class="detail-card border rounded-2xl p-7 sm:p-8 shadow-md">
-                    <h3 class="font-heading text-2xl font-bold text-white flex items-center gap-3 mb-4">
-                        <i class="fa-solid fa-network-wired text-blue-400"></i> IT Services: Network Passive Cabling &amp; Ethernet Wiring
+                <div class="detail-card border rounded-2xl p-7 sm:p-8">
+                    <h3 class="font-heading text-2xl font-bold text-slate-900 flex items-center gap-3 mb-4">
+                        <i class="fa-solid fa-network-wired text-blue-800"></i> IT Services: Network Passive Cabling &amp; Ethernet Wiring
                     </h3>
-                    <p class="text-slate-300 leading-relaxed mb-5">
+                    <p class="text-slate-700 leading-relaxed mb-5">
                         Beyond installation, our IT specialists diagnose crashes, speed up underperforming networks, and deliver a free consultation with no-obligation quotes in Mohali, Chandigarh, and Panchkula.
                     </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-200">
-                        <div class="bg-[#0B0F17] border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-400 mr-2"></i>Voice and Data Wiring</div>
-                        <div class="bg-[#0B0F17] border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-400 mr-2"></i>Office Network &amp; Data Centre Wiring</div>
-                        <div class="bg-[#0B0F17] border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-400 mr-2"></i>Structured Cabling</div>
-                        <div class="bg-[#0B0F17] border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-400 mr-2"></i>Rack Installations</div>
-                        <div class="bg-[#0B0F17] border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-400 mr-2"></i>Wiring Troubleshooting</div>
-                        <div class="bg-[#0B0F17] border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-400 mr-2"></i>Biometric / Access Control System</div>
-                        <div class="bg-[#0B0F17] border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-400 mr-2"></i>Hidden In-Wall Wiring (When Permitted)</div>
-                        <div class="bg-[#0B0F17] border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-400 mr-2"></i>Patch Panel Cable Management</div>
-                        <div class="bg-[#0B0F17] border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-400 mr-2"></i>Wall Jacks Included... &amp; More</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-slate-800">
+                        <div class="bg-slate-50 border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-800 mr-2"></i>Voice and Data Wiring</div>
+                        <div class="bg-slate-50 border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-800 mr-2"></i>Office Network &amp; Data Centre Wiring</div>
+                        <div class="bg-slate-50 border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-800 mr-2"></i>Structured Cabling</div>
+                        <div class="bg-slate-50 border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-800 mr-2"></i>Rack Installations</div>
+                        <div class="bg-slate-50 border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-800 mr-2"></i>Wiring Troubleshooting</div>
+                        <div class="bg-slate-50 border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-800 mr-2"></i>Biometric / Access Control System</div>
+                        <div class="bg-slate-50 border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-800 mr-2"></i>Hidden In-Wall Wiring (When Permitted)</div>
+                        <div class="bg-slate-50 border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-800 mr-2"></i>Patch Panel Cable Management</div>
+                        <div class="bg-slate-50 border border-blue-500/20 px-4 py-3 rounded-xl"><i class="fa-solid fa-circle-check text-blue-800 mr-2"></i>Wall Jacks Included... &amp; More</div>
                     </div>
                 </div>
 
-                <div class="detail-card border rounded-2xl p-7 sm:p-8 shadow-md">
-                    <h3 class="font-heading text-2xl font-bold text-white flex items-center gap-3 mb-4">
-                        <i class="fa-solid fa-video text-blue-400"></i> CCTV Camera Installation &amp; Maintenance Contracts
+                <div class="detail-card border rounded-2xl p-7 sm:p-8">
+                    <h3 class="font-heading text-2xl font-bold text-slate-900 flex items-center gap-3 mb-4">
+                        <i class="fa-solid fa-video text-blue-800"></i> CCTV Camera Installation &amp; Maintenance Contracts
                     </h3>
-                    <p class="text-slate-300 leading-relaxed mb-3">
-                        Contract and commercial/residential CCTV installation for large buildings, offices, and homes backed by <strong class="text-white">5+ years of experience</strong>.
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        Contract and commercial/residential CCTV installation for large buildings, offices, and homes backed by <strong class="text-slate-900">5+ years of experience</strong>.
                     </p>
-                    <p class="text-slate-400 leading-relaxed">
-                        Full ongoing maintenance, <strong class="text-blue-400">24x7 on-call IT engineer support</strong>, surveillance hardware guidance, and priority minimum attendance time for contract clients.
+                    <p class="text-slate-600 leading-relaxed">
+                        Full ongoing maintenance, <strong class="text-blue-800">24x7 on-call IT engineer support</strong>, surveillance hardware guidance, and priority minimum attendance time for contract clients.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Project Gallery -->
-    <section id="gallery" class="py-20 bg-[#0B0F17]/85 border-t border-slate-800/90 scroll-mt-[136px]">
+    <!-- Project Gallery (37 Photos: assets/gallery/1.jpg to 37.jpg - 3-Card Horizontal Slider) -->
+    <section id="gallery" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[136px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <span class="text-amberPower font-semibold tracking-widest uppercase text-xs">Portfolio</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3">Project Gallery</h2>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-3">Project Gallery</h2>
                 <div class="tg-accent-bar w-24 rounded-full mx-auto mb-3"></div>
-                <p class="text-slate-400">Filter by category and click any image to inspect.</p>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-3 mb-10">
-                <button type="button" data-filter="all" class="gallery-filter-btn is-active px-5 py-2 rounded-full text-sm font-semibold border border-slate-700 transition">All</button>
-                <button type="button" data-filter="wiring" class="gallery-filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-[#111827] text-slate-300 border border-slate-700 hover:border-amberPower/60 transition">House Wiring</button>
-                <button type="button" data-filter="panels" class="gallery-filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-[#111827] text-slate-300 border border-slate-700 hover:border-amberPower/60 transition">Control Panels</button>
-                <button type="button" data-filter="it-cctv" class="gallery-filter-btn px-5 py-2 rounded-full text-sm font-semibold bg-[#111827] text-slate-300 border border-slate-700 hover:border-blue-400/60 transition">IT &amp; CCTV</button>
-            </div>
+            <div class="relative">
+                <!-- Left Arrow -->
+                <button id="gallery-prev" type="button" aria-label="Previous"
+                    class="hidden sm:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-300 text-slate-900 hover:bg-amberPower hover:text-white items-center justify-center shadow-lg transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-800 bg-[#111827] cursor-pointer shadow-md" data-category="wiring">
-                    <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80" alt="House and Building Wiring Mohali" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-5">
-                        <span class="text-xs font-semibold text-amberPower uppercase">House / Building Wiring</span>
-                        <h4 class="font-heading font-bold text-lg text-white">ISO-Certified Residential Wiring</h4>
-                    </div>
-                </div>
+                <!-- Dynamic Sliding Track (1.jpg to 37.jpg) -->
+                <div id="gallery-slider" class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 no-scrollbar"></div>
 
-                <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-800 bg-[#111827] cursor-pointer shadow-md" data-category="panels">
-                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="LT HT Control Panels Chandigarh" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-5">
-                        <span class="text-xs font-semibold text-amberPower uppercase">Control Panels</span>
-                        <h4 class="font-heading font-bold text-lg text-white">MCC, PCC &amp; VFD Panel Setup</h4>
-                    </div>
-                </div>
-
-                <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-800 bg-[#111827] cursor-pointer shadow-md" data-category="it-cctv">
-                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Structured IT Network Cabling Mohali" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-5">
-                        <span class="text-xs font-semibold text-blue-400 uppercase">IT Services</span>
-                        <h4 class="font-heading font-bold text-lg text-white">Rack &amp; Patch Panel Cabling</h4>
-                    </div>
-                </div>
-
-                <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-800 bg-[#111827] cursor-pointer shadow-md" data-category="it-cctv">
-                    <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80" alt="CCTV Camera Installation Panchkula" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-5">
-                        <span class="text-xs font-semibold text-blue-400 uppercase">CCTV Surveillance</span>
-                        <h4 class="font-heading font-bold text-lg text-white">Commercial CCTV Contracts</h4>
-                    </div>
-                </div>
-
-                <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-800 bg-[#111827] cursor-pointer shadow-md" data-category="wiring">
-                    <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=800&q=80" alt="Light Fixtures Installation" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-5">
-                        <span class="text-xs font-semibold text-amberPower uppercase">Lighting &amp; Maintenance</span>
-                        <h4 class="font-heading font-bold text-lg text-white">Architectural Light Fixtures</h4>
-                    </div>
-                </div>
-
-                <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-800 bg-[#111827] cursor-pointer shadow-md" data-category="panels">
-                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="Industrial Automation Panel" class="w-full h-64 object-cover transition duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-5">
-                        <span class="text-xs font-semibold text-amberPower uppercase">Automation &amp; Safety</span>
-                        <h4 class="font-heading font-bold text-lg text-white">Fire Fighting &amp; Metering Boards</h4>
-                    </div>
-                </div>
+                <!-- Right Arrow -->
+                <button id="gallery-next" type="button" aria-label="Next"
+                    class="hidden sm:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-300 text-slate-900 hover:bg-amberPower hover:text-white items-center justify-center shadow-lg transition">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
             </div>
         </div>
     </section>
@@ -557,299 +519,299 @@
     </div>
 
     <!-- Why Choose Us -->
-    <section id="why-us" class="py-20 bg-[#111827]/85 border-t border-slate-800/90 scroll-mt-[136px]">
+    <section id="why-us" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[136px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
                 <span class="text-amberPower font-semibold uppercase tracking-widest text-xs">Your Safety, Our Priority</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-5">Why Choose TriGun Electricals?</h2>
-                <p class="text-slate-300 leading-relaxed mb-7">
-                    Trusted across <strong class="text-white">Mohali, Chandigarh, and Panchkula</strong> for clean execution, ISO-certified materials, and rapid response on both power faults and IT cabling.
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-5">Why Choose TriGun Electricals?</h2>
+                <p class="text-slate-700 leading-relaxed mb-7">
+                    Trusted across <strong class="text-slate-900">Mohali, Chandigarh, and Panchkula</strong> for clean execution, ISO-certified materials, and rapid response on both power faults and IT cabling.
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-xl bg-[#0B0F17] border border-orange-500/20">
-                        <h4 class="font-heading font-bold text-white mb-1"><i class="fa-solid fa-shield-halved text-amberPower mr-2"></i>ISO Wire Standards</h4>
-                        <p class="text-sm text-slate-400">Engineered against short circuits.</p>
+                    <div class="p-4 rounded-xl bg-white border border-orange-500/20 shadow-sm">
+                        <h4 class="font-heading font-bold text-slate-900 mb-1"><i class="fa-solid fa-shield-halved text-amberPower mr-2"></i>ISO Wire Standards</h4>
+                        <p class="text-sm text-slate-600">Engineered against short circuits.</p>
                     </div>
-                    <div class="p-4 rounded-xl bg-[#0B0F17] border border-orange-500/20">
-                        <h4 class="font-heading font-bold text-white mb-1"><i class="fa-solid fa-screwdriver-wrench text-amberPower mr-2"></i>Heavy Appliances</h4>
-                        <p class="text-sm text-slate-400">Certified local repair engineers.</p>
+                    <div class="p-4 rounded-xl bg-white border border-orange-500/20 shadow-sm">
+                        <h4 class="font-heading font-bold text-slate-900 mb-1"><i class="fa-solid fa-screwdriver-wrench text-amberPower mr-2"></i>Heavy Appliances</h4>
+                        <p class="text-sm text-slate-600">Certified local repair engineers.</p>
                     </div>
-                    <div class="p-4 rounded-xl bg-[#0B0F17] border border-blue-500/20">
-                        <h4 class="font-heading font-bold text-white mb-1"><i class="fa-solid fa-headset text-blue-400 mr-2"></i>24x7 IT &amp; Power</h4>
-                        <p class="text-sm text-slate-400">On-call diagnostics &amp; support.</p>
+                    <div class="p-4 rounded-xl bg-white border border-blue-500/20 shadow-sm">
+                        <h4 class="font-heading font-bold text-slate-900 mb-1"><i class="fa-solid fa-headset text-blue-800 mr-2"></i>24x7 IT &amp; Power</h4>
+                        <p class="text-sm text-slate-600">On-call diagnostics &amp; support.</p>
                     </div>
-                    <div class="p-4 rounded-xl bg-[#0B0F17] border border-blue-500/20">
-                        <h4 class="font-heading font-bold text-white mb-1"><i class="fa-solid fa-handshake text-blue-400 mr-2"></i>Priority AMC</h4>
-                        <p class="text-sm text-slate-400">Minimum attendance time SLA.</p>
+                    <div class="p-4 rounded-xl bg-white border border-blue-500/20 shadow-sm">
+                        <h4 class="font-heading font-bold text-slate-900 mb-1"><i class="fa-solid fa-handshake text-blue-800 mr-2"></i>Priority AMC</h4>
+                        <p class="text-sm text-slate-600">Minimum attendance time SLA.</p>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-gradient-to-br from-[#161F30] via-[#111827] to-[#131C38] border border-orange-500/30 rounded-2xl p-8 space-y-6 shadow-xl">
-                <div class="border-b border-slate-800 pb-4">
+            <div class="bg-white border border-orange-500/30 rounded-2xl p-8 space-y-6 shadow-lg">
+                <div class="border-b border-slate-200 pb-4">
                     <span class="font-heading text-4xl font-extrabold text-amberPower">5+</span>
-                    <p class="text-slate-300 text-sm mt-1">Years delivering CCTV, IT networking &amp; electrical contracts.</p>
+                    <p class="text-slate-600 text-sm mt-1">Years delivering CCTV, IT networking &amp; electrical contracts.</p>
                 </div>
-                <div class="border-b border-slate-800 pb-4">
-                    <span class="font-heading text-4xl font-extrabold text-blue-400">24x7</span>
-                    <p class="text-slate-300 text-sm mt-1">Emergency electrical support across Mohali, Chandigarh &amp; Panchkula.</p>
+                <div class="border-b border-slate-200 pb-4">
+                    <span class="font-heading text-4xl font-extrabold text-blue-800">24x7</span>
+                    <p class="text-slate-600 text-sm mt-1">Emergency electrical support across Mohali, Chandigarh &amp; Panchkula.</p>
                 </div>
                 <div>
-                    <span class="font-heading text-4xl font-extrabold text-red-400">Pan-India</span>
-                    <p class="text-slate-300 text-sm mt-1">Bulk residential, commercial &amp; industrial wiring execution.</p>
+                    <span class="font-heading text-4xl font-extrabold text-red-700">Pan-India</span>
+                    <p class="text-slate-600 text-sm mt-1">Bulk residential, commercial &amp; industrial wiring execution.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Clients & Approved OEM Brands -->
-    <section id="clients" class="py-20 bg-[#0B0F17]/90 border-t border-slate-800/90 scroll-mt-[136px]">
+    <section id="clients" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[136px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mb-12">
                 <span class="text-amberPower font-semibold tracking-widest uppercase text-xs">Trusted Track Record</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
                     Clients, Projects &amp; OEM Partners
                 </h2>
                 <div class="tg-accent-bar w-28 rounded-full mt-3"></div>
-                <p class="text-slate-400 mt-2.5">
+                <p class="text-slate-600 mt-2.5">
                     Corporate campuses, estates, and approved electrical/IT material brands executed by TriGun Electricals.
                 </p>
             </div>
 
             <!-- Featured Clients & Executed Projects -->
-            <h3 class="font-heading text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <h3 class="font-heading text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-amberPower"></span> Featured Clients &amp; Executed Projects
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-orange-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/netsmartz.png" alt="NetSmartz Infotech logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
                         <span class="hidden font-heading font-extrabold text-xs text-amberPower">NS</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">NetSmartz Infotech Pvt Ltd</p>
-                        <p class="text-xs text-slate-400">Chandigarh • IT &amp; Corporate</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">NetSmartz Infotech Pvt Ltd</p>
+                        <p class="text-xs text-slate-500">Chandigarh • IT &amp; Corporate</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-blue-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/sebiz.png" alt="Sebiz Infotech logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
-                        <span class="hidden font-heading font-extrabold text-xs text-blue-400">SB</span>
+                        <span class="hidden font-heading font-extrabold text-xs text-blue-800">SB</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">Sebiz Infotech Pvt Ltd</p>
-                        <p class="text-xs text-slate-400">IT &amp; Corporate Infrastructure</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">Sebiz Infotech Pvt Ltd</p>
+                        <p class="text-xs text-slate-500">IT &amp; Corporate Infrastructure</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-orange-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/aap-work.png" alt="Aap Work logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
                         <span class="hidden font-heading font-extrabold text-xs text-amberPower">AW</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">Aap Work</p>
-                        <p class="text-xs text-slate-400">Commercial Workspace</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">Aap Work</p>
+                        <p class="text-xs text-slate-500">Commercial Workspace</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-blue-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/ks-lamer.png" alt="KS Group La-Mer logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
-                        <span class="hidden font-heading font-extrabold text-xs text-blue-400">KS</span>
+                        <span class="hidden font-heading font-extrabold text-xs text-blue-800">KS</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">KS Group — La-Mer Corporate Office</p>
-                        <p class="text-xs text-slate-400">Zirakpur • 4,500 sq.ft, 5 Floors</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">KS Group — La-Mer Corporate Office</p>
+                        <p class="text-xs text-slate-500">Zirakpur • 4,500 sq.ft, 5 Floors</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-blue-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/lamer-sales.png" alt="La-Mer Sales Office logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
-                        <span class="hidden font-heading font-extrabold text-xs text-blue-400">LM</span>
+                        <span class="hidden font-heading font-extrabold text-xs text-blue-800">LM</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">La-Mer Sales Office</p>
-                        <p class="text-xs text-slate-400">Zirakpur • 4,500 sq.ft</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">La-Mer Sales Office</p>
+                        <p class="text-xs text-slate-500">Zirakpur • 4,500 sq.ft</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-orange-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/ks-farmhouse.png" alt="KS Group Farm House logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
                         <span class="hidden font-heading font-extrabold text-xs text-amberPower">KS</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">KS Group Farm House</p>
-                        <p class="text-xs text-slate-400">Kishangarh • 4 Acres</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">KS Group Farm House</p>
+                        <p class="text-xs text-slate-500">Kishangarh • 4 Acres</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-blue-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/cp67.png" alt="CP-67 Corporate Office logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
-                        <span class="hidden font-heading font-extrabold text-xs text-blue-400">CP</span>
+                        <span class="hidden font-heading font-extrabold text-xs text-blue-800">CP</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">CP-67 Corporate Office</p>
-                        <p class="text-xs text-slate-400">450–1,200 sq.ft • 10 Nos.</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">CP-67 Corporate Office</p>
+                        <p class="text-xs text-slate-500">450–1,200 sq.ft • 10 Nos.</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-slate-900 border border-blue-500/40 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/hh-arcade.png" alt="H&H Business Arcade logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
-                        <span class="flex font-heading font-extrabold text-xs text-blue-400">HH</span>
+                        <span class="flex font-heading font-extrabold text-xs text-blue-300">HH</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">H&amp;H Business Arcade</p>
-                        <p class="text-xs text-slate-400">Commercial • 7,500 sq.ft</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">H&amp;H Business Arcade</p>
+                        <p class="text-xs text-slate-500">Commercial • 7,500 sq.ft</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-orange-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/leaf-casa.png" alt="Leaf Casa Enterprises logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
                         <span class="hidden font-heading font-extrabold text-xs text-amberPower">LC</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">Leaf Casa Enterprises Pvt Ltd</p>
-                        <p class="text-xs text-slate-400">Noida • Farm House, 3 Acres</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">Leaf Casa Enterprises Pvt Ltd</p>
+                        <p class="text-xs text-slate-500">Noida • Farm House, 3 Acres</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-orange-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/learnowx.png" alt="Learnowx Consulting logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
                         <span class="hidden font-heading font-extrabold text-xs text-amberPower">LX</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">Learnowx Consulting Services Pvt Ltd</p>
-                        <p class="text-xs text-slate-400">Farm House • 4 Acres</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">Learnowx Consulting Services Pvt Ltd</p>
+                        <p class="text-xs text-slate-500">Farm House • 4 Acres</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-blue-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/cs-soft.png" alt="C.S. Soft Solutions logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
-                        <span class="hidden font-heading font-extrabold text-xs text-blue-400">CS</span>
+                        <span class="hidden font-heading font-extrabold text-xs text-blue-800">CS</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">C.S. Soft Solutions (India) Pvt Ltd</p>
-                        <p class="text-xs text-slate-400">Enterprise • 30,000 sq.ft</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">C.S. Soft Solutions (India) Pvt Ltd</p>
+                        <p class="text-xs text-slate-500">Enterprise • 30,000 sq.ft</p>
                     </div>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3.5 shadow-sm">
                     <div class="w-16 h-12 rounded-lg bg-white border border-blue-400/50 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="assets/clients/ks-aerocity.png" alt="KS Developers Aerocity logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain p-1">
-                        <span class="hidden font-heading font-extrabold text-xs text-blue-400">KS</span>
+                        <span class="hidden font-heading font-extrabold text-xs text-blue-800">KS</span>
                     </div>
                     <div>
-                        <p class="font-heading font-bold text-sm text-white">KS Developers — Aerocity Mohali</p>
-                        <p class="text-xs text-slate-400">Channel Partners</p>
+                        <p class="font-heading font-bold text-sm text-slate-900">KS Developers — Aerocity Mohali</p>
+                        <p class="text-xs text-slate-500">Channel Partners</p>
                     </div>
                 </div>
             </div>
 
             <!-- Approved OEM & Material Brands -->
-            <h3 class="font-heading text-lg font-bold text-white mb-4 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span> Approved OEM &amp; Material Brands
+            <h3 class="font-heading text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-800"></span> Approved OEM &amp; Material Brands
             </h3>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3 shadow-sm">
                     <img src="assets/clients/kei.png" alt="KEI Wires logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" class="h-8 w-12 object-contain shrink-0 bg-white rounded p-0.5">
                     <span class="hidden h-8 px-2 rounded bg-orange-500/20 text-amberPower font-heading font-bold text-xs items-center shrink-0">KEI</span>
-                    <span class="text-sm font-semibold text-slate-200">KEI Wires</span>
+                    <span class="text-sm font-semibold text-slate-800">KEI Wires</span>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3 shadow-sm">
                     <img src="assets/clients/vguard.png" alt="V-Guard Wires logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" class="h-8 w-12 object-contain shrink-0 bg-white rounded p-0.5">
-                    <span class="hidden h-8 px-2 rounded bg-blue-500/20 text-blue-400 font-heading font-bold text-xs items-center shrink-0">VG</span>
-                    <span class="text-sm font-semibold text-slate-200">V-Guard Wires</span>
+                    <span class="hidden h-8 px-2 rounded bg-blue-500/20 text-blue-800 font-heading font-bold text-xs items-center shrink-0">VG</span>
+                    <span class="text-sm font-semibold text-slate-800">V-Guard Wires</span>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3 shadow-sm">
                     <img src="assets/clients/wipro.png" alt="Wipro Lighting logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" class="h-8 w-12 object-contain shrink-0 bg-white rounded p-0.5">
-                    <span class="hidden h-8 px-2 rounded bg-blue-500/20 text-blue-400 font-heading font-bold text-xs items-center shrink-0">WP</span>
-                    <span class="text-sm font-semibold text-slate-200">Wipro Lighting</span>
+                    <span class="hidden h-8 px-2 rounded bg-blue-500/20 text-blue-800 font-heading font-bold text-xs items-center shrink-0">WP</span>
+                    <span class="text-sm font-semibold text-slate-800">Wipro Lighting</span>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3 shadow-sm">
                     <img src="assets/clients/norpack.png" alt="Norpack Pipes logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" class="h-8 w-12 object-contain shrink-0 bg-white rounded p-0.5">
                     <span class="hidden h-8 px-2 rounded bg-orange-500/20 text-amberPower font-heading font-bold text-xs items-center shrink-0">NP</span>
-                    <span class="text-sm font-semibold text-slate-200">Norpack Pipes</span>
+                    <span class="text-sm font-semibold text-slate-800">Norpack Pipes</span>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3 shadow-sm">
                     <img src="assets/clients/akg.png" alt="AKG Pipes logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" class="h-8 w-12 object-contain shrink-0 bg-white rounded p-0.5">
                     <span class="hidden h-8 px-2 rounded bg-orange-500/20 text-amberPower font-heading font-bold text-xs items-center shrink-0">AKG</span>
-                    <span class="text-sm font-semibold text-slate-200">AKG Pipes</span>
+                    <span class="text-sm font-semibold text-slate-800">AKG Pipes</span>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3 shadow-sm">
                     <img src="assets/clients/havells.png" alt="Havells India logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" class="h-8 w-12 object-contain shrink-0 bg-white rounded p-0.5">
-                    <span class="hidden h-8 px-2 rounded bg-red-900/50 text-red-300 font-heading font-bold text-xs items-center shrink-0">HV</span>
-                    <span class="text-sm font-semibold text-slate-200">Havells India</span>
+                    <span class="hidden h-8 px-2 rounded bg-red-100 text-red-800 font-heading font-bold text-xs items-center shrink-0">HV</span>
+                    <span class="text-sm font-semibold text-slate-800">Havells India</span>
                 </div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-xl p-4 flex items-center gap-3 sm:col-span-2 lg:col-span-2 shadow-sm">
+                <div class="bg-white border border-slate-300 rounded-xl p-4 flex items-center gap-3 sm:col-span-2 lg:col-span-2 shadow-sm">
                     <img src="assets/clients/lauritz-knudsen.png" alt="Lauritz Knudsen Electrical and Automation logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" class="h-8 w-14 object-contain shrink-0 bg-white rounded p-0.5">
-                    <span class="hidden h-8 px-2 rounded bg-blue-500/20 text-blue-400 font-heading font-bold text-xs items-center shrink-0">LK</span>
-                    <span class="text-sm font-semibold text-slate-200">Lauritz Knudsen Electrical &amp; Automation</span>
+                    <span class="hidden h-8 px-2 rounded bg-blue-500/20 text-blue-800 font-heading font-bold text-xs items-center shrink-0">LK</span>
+                    <span class="text-sm font-semibold text-slate-800">Lauritz Knudsen Electrical &amp; Automation</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-[#111827]/85 border-t border-slate-800/90 scroll-mt-[136px]">
+    <section id="contact" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[136px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <span class="text-amberPower font-semibold uppercase tracking-widest text-xs">Free Consultation</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-2">Contact TriGun Electricals</h2>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Contact TriGun Electricals</h2>
                 <div class="tg-accent-bar w-24 rounded-full mx-auto mt-3"></div>
-                <p class="text-slate-400 mt-2.5">Request a free, no-obligation quote for Mohali, Chandigarh, Panchkula, or bulk wiring.</p>
+                <p class="text-slate-600 mt-2.5">Request a free, no-obligation quote for Mohali, Chandigarh, Panchkula, or bulk wiring.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div class="space-y-4">
-                    <div class="bg-[#0B0F17] border border-orange-500/20 p-6 rounded-2xl">
-                        <h4 class="font-heading font-bold text-white mb-1"><i class="fa-solid fa-location-dot text-amberPower mr-2"></i>Office Address</h4>
-                        <p class="text-slate-300">B-31 Gateway City, TDI Sector 119, Mohali Airport Road</p>
+                    <div class="bg-white border border-orange-500/20 p-6 rounded-2xl shadow-sm">
+                        <h4 class="font-heading font-bold text-slate-900 mb-1"><i class="fa-solid fa-location-dot text-amberPower mr-2"></i>Office Address</h4>
+                        <p class="text-slate-700">B-31 Gateway City, TDI Sector 119, Mohali Airport Road</p>
                     </div>
-                    <div class="bg-[#0B0F17] border border-blue-500/20 p-6 rounded-2xl">
-                        <h4 class="font-heading font-bold text-white mb-1"><i class="fa-solid fa-phone text-blue-400 mr-2"></i>Phone Lines</h4>
-                        <p class="text-slate-300">General: <a href="tel:+919877221196" class="text-amberPower font-semibold hover:underline">+91-98772-21196</a></p>
-                        <p class="text-slate-300">24x7 Emergency: <a href="tel:+919888115104" class="text-red-400 font-semibold hover:underline">+91-98881-15104</a></p>
+                    <div class="bg-white border border-blue-500/20 p-6 rounded-2xl shadow-sm">
+                        <h4 class="font-heading font-bold text-slate-900 mb-1"><i class="fa-solid fa-phone text-blue-800 mr-2"></i>Phone Lines</h4>
+                        <p class="text-slate-700">General: <a href="tel:+919877221196" class="text-amberPower font-semibold hover:underline">+91-98772-21196</a></p>
+                        <p class="text-slate-700">24x7 Emergency: <a href="tel:+919888115104" class="text-red-700 font-semibold hover:underline">+91-98881-15104</a></p>
                     </div>
-                    <div class="bg-[#0B0F17] border border-orange-500/20 p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+                    <div class="bg-white border border-orange-500/20 p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4 shadow-sm">
                         <div>
-                            <h4 class="font-heading font-bold text-white mb-1"><i class="fa-solid fa-envelope text-amberPower mr-2"></i>Email</h4>
-                            <a href="mailto:Trigunelectricals@gmail.com" class="text-slate-300 hover:text-amberPower">Trigunelectricals@gmail.com</a>
+                            <h4 class="font-heading font-bold text-slate-900 mb-1"><i class="fa-solid fa-envelope text-amberPower mr-2"></i>Email</h4>
+                            <a href="mailto:Trigunelectricals@gmail.com" class="text-slate-700 hover:text-amberPower">Trigunelectricals@gmail.com</a>
                         </div>
-                        <a href="https://wa.me/919877221196" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                        <a href="https://wa.me/919877221196" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 !text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
                             <i class="fa-brands fa-whatsapp mr-1.5"></i> WhatsApp
                         </a>
                     </div>
                 </div>
 
-                <form id="contact-form" class="bg-[#0B0F17] border border-orange-500/20 p-7 sm:p-8 rounded-2xl space-y-4 shadow-lg">
-                    <h3 class="font-heading text-xl font-bold text-white mb-2">Request a Free Quote</h3>
+                <form id="contact-form" class="bg-white border border-orange-500/20 p-7 sm:p-8 rounded-2xl space-y-4 shadow-md">
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-2">Request a Free Quote</h3>
                     <div>
-                        <label class="block text-sm text-slate-300 mb-1">Full Name</label>
-                        <input type="text" required placeholder="Your name" class="w-full px-4 py-3 bg-[#111827] border border-slate-700 rounded-xl text-white focus:border-amberPower focus:outline-none">
+                        <label class="block text-sm text-slate-700 mb-1">Full Name</label>
+                        <input type="text" required placeholder="Your name" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:border-amberPower focus:outline-none">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm text-slate-300 mb-1">Phone Number</label>
-                            <input type="tel" required placeholder="+91-XXXXX-XXXXX" class="w-full px-4 py-3 bg-[#111827] border border-slate-700 rounded-xl text-white focus:border-amberPower focus:outline-none">
+                            <label class="block text-sm text-slate-700 mb-1">Phone Number</label>
+                            <input type="tel" required placeholder="+91-XXXXX-XXXXX" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:border-amberPower focus:outline-none">
                         </div>
                         <div>
-                            <label class="block text-sm text-slate-300 mb-1">Service Needed</label>
-                            <select id="service-select" class="w-full px-4 py-3 bg-[#111827] border border-slate-700 rounded-xl text-white focus:border-amberPower focus:outline-none">
+                            <label class="block text-sm text-slate-700 mb-1">Service Needed</label>
+                            <select id="service-select" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:border-amberPower focus:outline-none">
                                 <option>House / Building Wiring</option>
                                 <option>Control Panels</option>
                                 <option>IT &amp; Network Services</option>
@@ -859,10 +821,10 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-sm text-slate-300 mb-1">City &amp; Requirement Details</label>
-                        <textarea rows="3" placeholder="Mohali / Chandigarh / Panchkula and project details..." class="w-full px-4 py-3 bg-[#111827] border border-slate-700 rounded-xl text-white focus:border-amberPower focus:outline-none"></textarea>
+                        <label class="block text-sm text-slate-700 mb-1">City &amp; Requirement Details</label>
+                        <textarea rows="3" placeholder="Mohali / Chandigarh / Panchkula and project details..." class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:border-amberPower focus:outline-none"></textarea>
                     </div>
-                    <button type="submit" class="w-full bg-amberPower hover:bg-[#FF8F24] text-white font-heading font-bold py-3.5 rounded-xl shadow-lg transition">
+                    <button type="submit" class="w-full bg-amberPower hover:bg-[#FF8F24] !text-white font-heading font-bold py-3.5 rounded-xl shadow-md transition">
                         Submit Inquiry
                     </button>
                 </form>
@@ -871,7 +833,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-[#080C12] text-slate-400 py-9 border-t border-slate-800/90">
+    <footer class="bg-[#CBD5E1] text-slate-700 py-9 border-t border-slate-400/50">
         <div class="tg-accent-bar w-full -mt-9 mb-8"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
             <div class="flex items-center gap-3 justify-center md:justify-start">
@@ -879,24 +841,24 @@
                     <img src="logo.png" alt="TriGun Electricals Logo" class="w-full h-full object-contain">
                 </div>
                 <div>
-                    <h4 class="font-heading font-bold text-white text-lg leading-tight">TriGun Electricals</h4>
-                    <p class="text-xs text-slate-400">Powering Your World... Safely &amp; Smartly • Mohali • Chandigarh • Panchkula</p>
+                    <h4 class="font-heading font-bold text-slate-900 text-lg leading-tight">TriGun Electricals</h4>
+                    <p class="text-xs text-slate-600">Powering Your World... Safely &amp; Smartly • Mohali • Chandigarh • Panchkula</p>
                 </div>
             </div>
-            <p class="text-xs text-slate-500">&copy; <span id="year"></span> TriGun Electricals. Thanks for visiting.</p>
+            <p class="text-xs text-slate-600">&copy; <span id="year"></span> TriGun Electricals. Thanks for visiting.</p>
         </div>
     </footer>
 
     <!-- Floating WhatsApp & Call Buttons -->
     <div class="fixed bottom-5 right-5 z-[95] flex flex-col gap-3 items-end">
-        <a href="tel:+919888115104" aria-label="Call 24x7 Emergency" class="floating-btn tg-emergency-pill group flex items-center gap-2.5 hover:bg-[#7A201A] text-white px-4 py-3 rounded-full shadow-2xl shadow-black/50 transition-all">
+        <a href="tel:+919888115104" aria-label="Call 24x7 Emergency" class="floating-btn bg-red-700 hover:bg-red-800 border border-red-400/40 group flex items-center gap-2.5 !text-white px-4 py-3 rounded-full shadow-xl transition-all">
             <span class="hidden sm:inline-block max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-[140px] transition-all duration-300 text-xs font-bold">
                 Call 24x7
             </span>
             <i class="fa-solid fa-phone-volume text-lg animate-pulse"></i>
         </a>
 
-        <a href="https://wa.me/919877221196?text=Hello%20TriGun%20Electricals%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="floating-btn group flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full shadow-2xl shadow-emerald-950/50 transition-all">
+        <a href="https://wa.me/919877221196?text=Hello%20TriGun%20Electricals%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="floating-btn group flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 !text-white px-4 py-3 rounded-full shadow-xl transition-all">
             <span class="hidden sm:inline-block max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-[140px] transition-all duration-300 text-xs font-bold">
                 WhatsApp Us
             </span>
@@ -984,6 +946,90 @@
                 if (isOpen && !menu.contains(e.target) && !btn.contains(e.target)) {
                     setDrawerState(false);
                 }
+            });
+        })();
+
+        // Dynamic 37-photo gallery (assets/gallery/1.jpg to 37.jpg) + 3-card slider + lightbox
+        (function () {
+            const slider = document.getElementById('gallery-slider');
+            const prevBtn = document.getElementById('gallery-prev');
+            const nextBtn = document.getElementById('gallery-next');
+            const modal = document.getElementById('lightbox-modal');
+            const modalImg = document.getElementById('lightbox-img');
+            const modalCaption = document.getElementById('lightbox-caption');
+            const modalClose = document.getElementById('lightbox-close');
+            if (!slider) return;
+
+            const TOTAL_PHOTOS = 37;
+            const title = 'TriGun Site Execution';
+            const galleryData = Array.from({ length: TOTAL_PHOTOS }, (_, idx) => ({
+                src: `assets/gallery/${idx + 1}.jpg`,
+                title
+            }));
+
+            slider.innerHTML = galleryData.map(item => `
+                <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-300 bg-white cursor-pointer shadow-sm">
+                    <img src="${item.src}" alt="${item.title}" loading="lazy" class="w-full h-64 object-cover object-center transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-5">
+                        <h4 class="font-heading font-bold text-lg text-white">${item.title}</h4>
+                    </div>
+                </div>
+            `).join('');
+
+            slider.querySelectorAll('.gallery-item').forEach((card, i) => {
+                card.addEventListener('click', () => {
+                    if (!modal || !modalImg || !modalCaption) return;
+                    modalImg.src = galleryData[i].src;
+                    modalImg.alt = galleryData[i].title;
+                    modalCaption.textContent = galleryData[i].title;
+                    modal.classList.remove('hidden');
+                });
+            });
+
+            function getStep() {
+                const firstCard = slider.querySelector('.gallery-item');
+                return firstCard ? firstCard.offsetWidth + 24 : 360;
+            }
+
+            function slideNext() {
+                const cards = slider.querySelectorAll('.gallery-item').length;
+                if (cards <= 3) return;
+                if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 5) {
+                    slider.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    slider.scrollBy({ left: getStep(), behavior: 'smooth' });
+                }
+            }
+
+            if (nextBtn) nextBtn.addEventListener('click', slideNext);
+            if (prevBtn) prevBtn.addEventListener('click', () => slider.scrollBy({ left: -getStep(), behavior: 'smooth' }));
+
+            if (modalClose && modal) modalClose.addEventListener('click', () => modal.classList.add('hidden'));
+            if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+            let autoSlide = setInterval(slideNext, 5000);
+            slider.addEventListener('mouseenter', () => clearInterval(autoSlide));
+            slider.addEventListener('mouseleave', () => { autoSlide = setInterval(slideNext, 5000); });
+        })();
+
+        // Clients & OEM cards click-to-zoom toggle
+        (function () {
+            const clientCards = document.querySelectorAll('#clients .grid > div');
+            if (!clientCards.length) return;
+
+            clientCards.forEach(card => {
+                card.setAttribute('tabindex', '0');
+                card.addEventListener('click', function () {
+                    const alreadyZoomed = card.classList.contains('is-zoomed');
+                    clientCards.forEach(c => c.classList.remove('is-zoomed'));
+                    if (!alreadyZoomed) {
+                        card.classList.add('is-zoomed');
+                        clearTimeout(card._zoomTimer);
+                        card._zoomTimer = setTimeout(() => {
+                            card.classList.remove('is-zoomed');
+                        }, 1200);
+                    }
+                });
             });
         })();
     </script>
