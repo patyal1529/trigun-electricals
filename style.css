@@ -1,5 +1,5 @@
 /* TriGun Electricals — Final Synced Stylesheet
- * Soft Slate-Light Theme + Dark Header & Utility Bar + Alternating Dark/Light Cards + 3-Card Gallery Slider
+- Soft Slate-Light Theme + Full-Bleed White Header + Alternating Dark/Light Cards + 3-Card Gallery Slider
  */
 
 :root {
@@ -36,72 +36,63 @@ body.tg-logo-body {
     background-attachment: fixed;
 }
 
-/* Fixed top header locked DARK so TriGun logo & nav links stay crisp */
+/* Fixed top header locked FULL-BLEED WHITE so nav links stay crisp & unclipped */
 #tg-header-wrapper {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     width: 100%;
+    max-width: none;
     z-index: 9999;
-    background: rgba(11, 15, 23, 0.97) !important;
-    border-bottom: 1px solid rgba(255, 122, 0, 0.28) !important;
-    box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.55) !important;
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #CBD5E1 !important;
+    box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.35) !important;
     transform: translateZ(0);
     -webkit-transform: translateZ(0);
 }
 
-/* Top Utility Bar (Email, Address, Emergency) — Dark Industrial Lock */
-#tg-header-wrapper #top-utility-bar {
-    background: linear-gradient(90deg, #0B0F17 0%, #111827 65%, #131D42 100%) !important;
-    color: #F1F5F9 !important;
-    border-bottom: 1px solid rgba(255, 122, 0, 0.28) !important;
+.glass-nav,
+#tg-header-wrapper header.glass-nav {
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    max-width: none !important;
+    width: 100% !important;
 }
 
-#tg-header-wrapper #top-utility-bar a,
-#tg-header-wrapper #top-utility-bar span,
-#tg-header-wrapper #top-utility-bar i {
-    color: #F1F5F9 !important;
+/* Bounded header logo so it fills space cleanly without pushing nav links off-screen */
+#tg-header-wrapper header a[href="#home"] img {
+    width: auto !important;
+    max-width: 180px !important;
+    max-height: 80px !important;
+    object-fit: contain !important;
 }
 
-#tg-header-wrapper #top-utility-bar a:hover {
+#tg-header-wrapper nav a {
+    color: #334155 !important;
+}
+
+#tg-header-wrapper nav a:hover {
     color: #FF7A00 !important;
 }
 
-#tg-header-wrapper #top-utility-bar .fa-envelope,
-#tg-header-wrapper #top-utility-bar .fa-location-dot {
-    color: #FF7A00 !important;
-}
-
-#tg-header-wrapper #top-utility-bar .tg-emergency-pill,
-#tg-header-wrapper #top-utility-bar a[href^="tel:+919888115104"] {
-    color: #FECACA !important;
-}
-
-.glass-nav {
-    background: linear-gradient(90deg, rgba(11, 15, 23, 0.97) 0%, rgba(15, 23, 42, 0.96) 60%, rgba(20, 29, 66, 0.96) 100%) !important;
-    backdrop-filter: blur(11px);
-    -webkit-backdrop-filter: blur(11px);
-}
-
-#tg-header-wrapper nav a,
-#mobile-menu a {
-    color: #E2E8F0 !important;
-}
-
-#tg-header-wrapper nav a:hover,
-#mobile-menu a:hover {
-    color: #FF7A00 !important;
-}
-
-#tg-header-wrapper a[href^="tel:+919877221196"],
-#mobile-menu a[href^="tel:+919877221196"] {
+#tg-header-wrapper nav a[href^="tel:"],
+#mobile-menu a[href^="tel:"] {
     color: #FFFFFF !important;
 }
 
 #mobile-menu {
     background: #0F172A !important;
     border-color: #1E293B !important;
+}
+
+#mobile-menu a {
+    color: #E2E8F0 !important;
+}
+
+#mobile-menu a:hover {
+    color: #FF7A00 !important;
 }
 
 /* Subtle grid overlay */
@@ -438,6 +429,10 @@ footer p {
 }
 
 /* Modals */
+#lightbox-modal {
+    z-index: 10000 !important;
+}
+
 #quote-modal:not(.hidden) > div,
 #lightbox-modal:not(.hidden) > div {
     animation: modalFadeIn 0.2s ease-out;

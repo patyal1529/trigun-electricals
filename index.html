@@ -84,9 +84,9 @@
             --tg-blue: #1D2EA8;
             --tg-crimson: #991B1B;
         }
-        /* Fallback top offset so desktop matches mobile utility bar height */
+        /* Top offset for fixed white navbar (top utility bar removed) */
         @media (min-width: 640px) {
-            body.tg-body-offset { padding-top: 136px !important; }
+            body.tg-body-offset { padding-top: 100px !important; }
         }
         body.tg-logo-body {
             background-color: #E9EEF4;
@@ -100,67 +100,51 @@
         #gallery-slider > .gallery-item.is-filtered-out {
             display: none !important;
         }
+        /* Force full-bleed white header & clear any max-width cap from style.css */
+        #tg-header-wrapper header.glass-nav {
+            background: #FFFFFF !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            max-width: none !important;
+            width: 100% !important;
+        }
     </style>
 </head>
-<body class="tg-body-offset tg-logo-body font-body text-slate-900 antialiased selection:bg-amberPower selection:text-white" style="padding-top: 148px;">
+<body class="tg-body-offset tg-logo-body font-body text-slate-900 antialiased selection:bg-amberPower selection:text-white" style="padding-top: 100px;">
 
-    <!-- Inline-locked DARK Top Utility + Glass Navbar -->
-    <div id="tg-header-wrapper" style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 9999; background: rgba(11, 15, 23, 0.97);">
-        <!-- Top Utility Bar (auto-hides smoothly on scroll) -->
-        <div id="top-utility-bar" class="bg-[#111827] text-xs sm:text-sm py-2 px-4 border-b border-orange-500/20 transition-all duration-300 ease-in-out overflow-hidden" style="max-height: 120px; opacity: 1;">
-            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-2">
-                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-slate-300">
-                    <a href="mailto:Trigunelectricals@gmail.com" class="hover:text-amberPower transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-envelope text-amberPower"></i>
-                        <span>Trigunelectricals@gmail.com</span>
-                    </a>
-                    <span class="hidden md:inline text-slate-700">|</span>
-                    <span class="hidden md:flex items-center gap-1.5">
-                        <i class="fa-solid fa-location-dot text-blue-400"></i>
-                        B-31 Gateway City, TDI Sector 119, Mohali Airport Road
-                    </span>
-                </div>
-                <div class="flex items-center gap-3">
-                    <span class="tg-emergency-pill text-red-200 px-2.5 py-0.5 rounded-full font-semibold">
-                        24x7 Emergency
-                    </span>
-                    <a href="tel:+919888115104" class="font-bold text-red-300 hover:text-amberPower transition">
-                        <i class="fa-solid fa-phone-volume mr-1"></i> +91-98881-15104
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Dark Glass Navbar -->
-        <header class="glass-nav border-b border-slate-800/90">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-24 py-1">
-                    <a href="#home" class="flex items-center gap-3 shrink-0">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white p-0.5 flex items-center justify-center shadow-md border border-orange-400/60 overflow-hidden">
-                            <img src="logo.png" alt="TriGun Electricals Logo" class="w-full h-full object-contain scale-110">
-                        </div>
-                        <div>
-                            <span class="font-heading font-extrabold text-2xl sm:text-[26px] leading-none block">
-                                <span class="text-amberPower">Tri</span><span class="text-blue-400">Gun</span>
+    <!-- Fixed FULL-BLEED WHITE Navbar -->
+    <div id="tg-header-wrapper" style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 9999; background: #FFFFFF;">
+        <header class="glass-nav !bg-white !backdrop-blur-none border-b border-slate-200 shadow-sm w-full overflow-hidden">
+            <div class="w-full max-w-none px-3 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-24 py-2 gap-3">
+                    <!-- Left: Bounded Logo + Brand Name -->
+                    <a href="#home" class="flex items-center gap-3 shrink-0 min-w-0">
+                        <img src="logo.png" alt="TriGun Electricals Logo" class="h-16 sm:h-20 w-auto max-w-[140px] sm:max-w-[180px] object-contain shrink-0">
+                        <div class="leading-tight min-w-0">
+                            <span class="font-heading font-extrabold text-2xl sm:text-3xl leading-none block tracking-tight">
+                                <span class="text-amberPower">Tri</span><span class="text-blue-800">Gun</span>
                             </span>
-                            <span class="font-heading font-semibold text-[11px] tracking-[0.2em] text-slate-400 uppercase">Electricals</span>
+                            <span class="font-heading font-semibold text-[11px] tracking-[0.2em] text-slate-600 uppercase block mt-0.5">
+                                Electricals
+                            </span>
                         </div>
                     </a>
 
-                    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
-                        <a href="#home" class="hover:text-amberPower transition">Home</a>
-                        <a href="#services" class="hover:text-amberPower transition">Services</a>
-                        <a href="#detailed-solutions" class="hover:text-amberPower transition">Details</a>
-                        <a href="#gallery" class="hover:text-amberPower transition">Gallery</a>
-                        <a href="#why-us" class="hover:text-amberPower transition">Why Us</a>
-                        <a href="#clients" class="hover:text-amberPower transition">Clients</a>
-                        <a href="#contact" class="hover:text-amberPower transition">Contact</a>
-                        <a href="tel:+919877221196" class="bg-amberPower hover:bg-[#FF8F24] text-white px-5 py-2.5 rounded-xl font-heading font-bold shadow-lg shadow-orange-500/30 transition flex items-center gap-2">
+                    <!-- Right: Nav Links + Phone CTA -->
+                    <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-semibold text-slate-700 shrink-0">
+                        <a href="#home" class="hover:text-amberPower transition whitespace-nowrap">Home</a>
+                        <a href="#services" class="hover:text-amberPower transition whitespace-nowrap">Services</a>
+                        <a href="#detailed-solutions" class="hover:text-amberPower transition whitespace-nowrap">Details</a>
+                        <a href="#gallery" class="hover:text-amberPower transition whitespace-nowrap">Gallery</a>
+                        <a href="#why-us" class="hover:text-amberPower transition whitespace-nowrap">Why Us</a>
+                        <a href="#clients" class="hover:text-amberPower transition whitespace-nowrap">Clients</a>
+                        <a href="#contact" class="hover:text-amberPower transition whitespace-nowrap">Contact</a>
+                        <a href="tel:+919877221196" class="bg-amberPower hover:bg-[#FF8F24] text-white px-4 py-2.5 rounded-xl font-heading font-bold shadow-lg shadow-orange-500/30 transition flex items-center gap-2 whitespace-nowrap shrink-0">
                             <i class="fa-solid fa-phone"></i> +91-98772-21196
                         </a>
                     </nav>
 
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden text-amberPower text-2xl w-11 h-11 flex items-center justify-center rounded-xl bg-slate-900 border border-orange-500/30 active:bg-slate-800 focus:outline-none" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden text-amberPower text-2xl w-11 h-11 flex items-center justify-center rounded-xl bg-slate-100 border border-orange-500/30 active:bg-slate-200 focus:outline-none shrink-0" style="touch-action: manipulation; -webkit-tap-highlight-color: transparent;">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
@@ -184,7 +168,7 @@
     </div>
 
     <!-- Hero Section -->
-    <section id="home" class="hero-section relative py-24 lg:py-32 overflow-hidden scroll-mt-[148px]">
+    <section id="home" class="hero-section relative py-24 lg:py-32 overflow-hidden scroll-mt-[108px]">
         <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/65 to-blue-950/40"></div>
         <div class="absolute inset-0 grid-pattern"></div>
 
@@ -250,7 +234,7 @@
     </section>
 
     <!-- Services Overview Cards (01-06 using the 6 site execution photos) -->
-    <section id="services" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[148px]">
+    <section id="services" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[108px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mb-12">
                 <span class="text-amberPower font-semibold tracking-widest uppercase text-xs">Core Capabilities</span>
@@ -361,12 +345,12 @@
 
                 <a href="quote.html?service=IT" class="service-card group border rounded-2xl overflow-hidden flex flex-col">
                     <div class="h-56 sm:h-64 overflow-hidden bg-slate-200">
-                        <img src="assets/clients/residential-execution.jpeg" alt="Electrical and IT Infrastructure Cabling" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <img src="assets/clients/residential-execution.jpeg" alt="Residential and House Electrical Execution" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <h3 class="font-heading font-bold text-xl text-slate-900 leading-snug">
-                                <span class="text-blue-800 mr-1.5">.</span> Electrical &amp; IT Infrastructure Cabling
+                                <span class="text-blue-800 mr-1.5">.</span> Residential and House  &amp; Electrical Execution
                             </h3>
                             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                                 Cable Routing, Dressing, Termination &amp; Testing.
@@ -382,7 +366,7 @@
     </section>
 
     <!-- Full Document Specifications -->
-    <section id="detailed-solutions" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[148px]">
+    <section id="detailed-solutions" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[108px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <span class="text-blue-800 font-semibold tracking-widest uppercase text-xs">Technical Scope</span>
@@ -480,7 +464,7 @@
     </section>
 
     <!-- Project Gallery (37 Photos: assets/gallery/1.jpg to 37.jpg - 3-Card Horizontal Slider) -->
-    <section id="gallery" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[148px]">
+    <section id="gallery" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[108px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <span class="text-amberPower font-semibold tracking-widest uppercase text-xs">Portfolio</span>
@@ -533,7 +517,7 @@
     </div>
 
     <!-- Why Choose Us -->
-    <section id="why-us" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[148px]">
+    <section id="why-us" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[108px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
                 <span class="text-amberPower font-semibold uppercase tracking-widest text-xs">Your Safety, Our Priority</span>
@@ -579,7 +563,7 @@
     </section>
 
     <!-- Clients & Approved OEM Brands -->
-    <section id="clients" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[148px]">
+    <section id="clients" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[108px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mb-12">
                 <span class="text-amberPower font-semibold tracking-widest uppercase text-xs">Trusted Track Record</span>
@@ -781,7 +765,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[148px]">
+    <section id="contact" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[108px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <span class="text-amberPower font-semibold uppercase tracking-widest text-xs">Free Consultation</span>
@@ -851,7 +835,7 @@
         <div class="tg-accent-bar w-full -mt-9 mb-8"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
             <div class="flex items-center gap-3 justify-center md:justify-start">
-                <div class="w-12 h-12 rounded-lg bg-white p-0.5 flex items-center justify-center overflow-hidden border border-orange-400/40 shrink-0">
+                <div class="w-14 h-14 rounded-lg bg-white p-0.5 flex items-center justify-center overflow-hidden border border-orange-400/40 shrink-0">
                     <img src="logo.png" alt="TriGun Electricals Logo" class="w-full h-full object-contain scale-110">
                 </div>
                 <div>
@@ -882,37 +866,6 @@
 
     <script src="script.js"></script>
     <script>
-        // Scroll karne par Top Utility Bar smoothly hide/show hoga
-        (function () {
-            const topBar = document.getElementById('top-utility-bar');
-            if (!topBar) return;
-
-            let ticking = false;
-            function updateTopBar() {
-                if (window.scrollY > 40) {
-                    topBar.style.maxHeight = '0px';
-                    topBar.style.paddingTop = '0px';
-                    topBar.style.paddingBottom = '0px';
-                    topBar.style.borderBottomWidth = '0px';
-                    topBar.style.opacity = '0';
-                } else {
-                    topBar.style.maxHeight = '120px';
-                    topBar.style.paddingTop = '';
-                    topBar.style.paddingBottom = '';
-                    topBar.style.borderBottomWidth = '';
-                    topBar.style.opacity = '1';
-                }
-                ticking = false;
-            }
-
-            window.addEventListener('scroll', function () {
-                if (!ticking) {
-                    window.requestAnimationFrame(updateTopBar);
-                    ticking = true;
-                }
-            }, { passive: true });
-        })();
-
         // Reliable mobile hamburger drawer toggle (explicit display lock for iOS Safari)
         (function () {
             const oldBtn = document.getElementById('mobile-menu-btn');
