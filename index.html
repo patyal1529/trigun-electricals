@@ -97,10 +97,19 @@
             background-attachment: fixed;
         }
         /* Guard filtered gallery cards against stylesheet display overrides */
-        #gallery-slider > .gallery-item.is-filtered-out {
+        #gallery-slider > .gallery-item.is-filtered-out,
+        #panel-gallery-slider > .gallery-item.is-filtered-out {
             display: none !important;
         }
         /* Force full-bleed white header & clear any max-width cap from style.css */
+        #tg-header-wrapper {
+            transition: transform 0.28s ease, opacity 0.22s ease;
+            will-change: transform;
+        }
+        #tg-header-wrapper.is-hidden-on-scroll {
+            transform: translateY(-100%) translateZ(0) !important;
+            pointer-events: none;
+        }
         #tg-header-wrapper header.glass-nav {
             background: #FFFFFF !important;
             backdrop-filter: none !important;
@@ -112,7 +121,7 @@
 </head>
 <body class="tg-body-offset tg-logo-body font-body text-slate-900 antialiased selection:bg-amberPower selection:text-white" style="padding-top: 100px;">
 
-    <!-- Fixed FULL-BLEED WHITE Navbar -->
+    <!-- Smart Auto-Hide FULL-BLEED WHITE Navbar -->
     <div id="tg-header-wrapper" style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 9999; background: #FFFFFF;">
         <header class="glass-nav !bg-white !backdrop-blur-none border-b border-slate-200 shadow-sm w-full overflow-hidden">
             <div class="w-full max-w-none px-3 sm:px-6 lg:px-8">
@@ -350,7 +359,7 @@
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
                             <h3 class="font-heading font-bold text-xl text-slate-900 leading-snug">
-                                <span class="text-blue-800 mr-1.5">.</span> Residential and House  &amp; Electrical Execution
+                                <span class="text-blue-800 mr-1.5">.</span> Residential and House &amp; Electrical Execution
                             </h3>
                             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
                                 Cable Routing, Dressing, Termination &amp; Testing.
@@ -463,7 +472,7 @@
         </div>
     </section>
 
-    <!-- Project Gallery (37 Photos: assets/gallery/1.jpg to 37.jpg - 3-Card Horizontal Slider) -->
+    <!-- Project Gallery (37 Photos: assets/gallery/1.jpg to 37.jpg + Control Panels p1.png to p10.png) -->
     <section id="gallery" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[108px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
@@ -487,6 +496,31 @@
                     class="hidden sm:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-300 text-slate-900 hover:bg-amberPower hover:text-white items-center justify-center shadow-lg transition">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
+            </div>
+
+            <!-- Control Panels Dedicated Gallery Section (p1.png to p10.png) -->
+            <div class="mt-16 pt-12 border-t border-slate-300/80">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-blue-800 font-semibold tracking-widest uppercase text-xs">LT / HT Panels</span>
+                    <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 mb-3">
+                        Control Panel Gallery
+                    </h3>
+                    <div class="tg-accent-bar w-20 rounded-full mx-auto"></div>
+                </div>
+
+                <div class="relative">
+                    <button id="panel-prev" type="button" aria-label="Previous Panel"
+                        class="hidden sm:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-300 text-slate-900 hover:bg-amberPower hover:text-white items-center justify-center shadow-lg transition">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div id="panel-gallery-slider" class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 no-scrollbar"></div>
+
+                    <button id="panel-next" type="button" aria-label="Next Panel"
+                        class="hidden sm:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-300 text-slate-900 hover:bg-amberPower hover:text-white items-center justify-center shadow-lg transition">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -866,6 +900,39 @@
 
     <script src="script.js"></script>
     <script>
+        // Scroll smart-hide for navbar (never sticks awkwardly while reading, reappears on scroll up)
+        (function () {
+            const headerWrapper = document.getElementById('tg-header-wrapper');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!headerWrapper) return;
+
+            let lastY = window.scrollY || 0;
+            let ticking = false;
+
+            function syncHeaderOnScroll() {
+                const currentY = window.scrollY || 0;
+                const menuOpen = mobileMenu && mobileMenu.style.display === 'block';
+
+                if (currentY <= 90 || menuOpen) {
+                    headerWrapper.classList.remove('is-hidden-on-scroll');
+                } else if (currentY > lastY + 8) {
+                    headerWrapper.classList.add('is-hidden-on-scroll');
+                } else if (currentY < lastY - 8) {
+                    headerWrapper.classList.remove('is-hidden-on-scroll');
+                }
+
+                lastY = currentY;
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(syncHeaderOnScroll);
+                    ticking = true;
+                }
+            }, { passive: true });
+        })();
+
         // Reliable mobile hamburger drawer toggle (explicit display lock for iOS Safari)
         (function () {
             const oldBtn = document.getElementById('mobile-menu-btn');
@@ -916,6 +983,15 @@
             });
         })();
 
+        // Shared lightbox state so Prev/Next works for both Site Gallery and Control Panel Gallery
+        window.tgLightboxState = {
+            source: 'site', // 'site' | 'panels'
+            siteIndex: 0,
+            panelIndex: 0,
+            siteData: [],
+            panelData: []
+        };
+
         // Dynamic 37-photo gallery (assets/gallery/1.jpg to 37.jpg) + 3-card slider + lightbox
         (function () {
             const slider = document.getElementById('gallery-slider');
@@ -936,8 +1012,7 @@
                 src: `assets/gallery/${idx + 1}.jpg`,
                 title
             }));
-
-            let activeIndex = 0;
+            window.tgLightboxState.siteData = galleryData;
 
             slider.innerHTML = galleryData.map(item => `
                 <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-300 bg-white cursor-pointer shadow-sm">
@@ -948,10 +1023,12 @@
                 </div>
             `).join('');
 
-            function openLightbox(index) {
+            function openSiteLightbox(index) {
                 if (!modal || !modalImg || !modalCaption) return;
-                activeIndex = (index + galleryData.length) % galleryData.length;
-                const item = galleryData[activeIndex];
+                const state = window.tgLightboxState;
+                state.source = 'site';
+                state.siteIndex = (index + galleryData.length) % galleryData.length;
+                const item = galleryData[state.siteIndex];
                 modalImg.src = item.src;
                 modalImg.alt = item.title;
                 modalCaption.textContent = item.title;
@@ -966,7 +1043,7 @@
             }
 
             slider.querySelectorAll('.gallery-item').forEach((card, i) => {
-                card.addEventListener('click', () => openLightbox(i));
+                card.addEventListener('click', () => openSiteLightbox(i));
             });
 
             function getStep() {
@@ -989,20 +1066,86 @@
 
             if (backBtn) backBtn.addEventListener('click', closeLightbox);
             if (modalClose) modalClose.addEventListener('click', closeLightbox);
-            if (lbPrev) lbPrev.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(activeIndex - 1); });
-            if (lbNext) lbNext.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(activeIndex + 1); });
             if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeLightbox(); });
+
+            function stepLightbox(delta) {
+                const state = window.tgLightboxState;
+                if (state.source === 'panels' && state.panelData.length) {
+                    state.panelIndex = (state.panelIndex + delta + state.panelData.length) % state.panelData.length;
+                    const item = state.panelData[state.panelIndex];
+                    modalImg.src = item.src;
+                    modalImg.alt = item.title;
+                    modalCaption.textContent = item.title;
+                } else if (state.siteData.length) {
+                    openSiteLightbox(state.siteIndex + delta);
+                }
+            }
+
+            if (lbPrev) lbPrev.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+            if (lbNext) lbNext.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
 
             document.addEventListener('keydown', (e) => {
                 if (!modal || modal.classList.contains('hidden')) return;
                 if (e.key === 'Escape') closeLightbox();
-                if (e.key === 'ArrowLeft') openLightbox(activeIndex - 1);
-                if (e.key === 'ArrowRight') openLightbox(activeIndex + 1);
+                if (e.key === 'ArrowLeft') stepLightbox(-1);
+                if (e.key === 'ArrowRight') stepLightbox(1);
             });
 
             let autoSlide = setInterval(slideNext, 5000);
             slider.addEventListener('mouseenter', () => clearInterval(autoSlide));
             slider.addEventListener('mouseleave', () => { autoSlide = setInterval(slideNext, 5000); });
+        })();
+
+        // Dedicated Control Panel Gallery (assets/panels/p1.png to p10.png)
+        (function () {
+            const slider = document.getElementById('panel-gallery-slider');
+            const prevBtn = document.getElementById('panel-prev');
+            const nextBtn = document.getElementById('panel-next');
+            const modal = document.getElementById('lightbox-modal');
+            const modalImg = document.getElementById('lightbox-img');
+            const modalCaption = document.getElementById('lightbox-caption');
+            if (!slider) return;
+
+            const PANEL_FILES = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'];
+            const panelData = PANEL_FILES.map((name, idx) => ({
+                src: `assets/panels/${name}.png`,
+                title: `Control Panel ${idx + 1}`
+            }));
+            window.tgLightboxState.panelData = panelData;
+
+            slider.innerHTML = panelData.map(item => `
+                <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-300 bg-white cursor-pointer shadow-sm shrink-0 w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] snap-start">
+                    <img src="${item.src}" alt="${item.title}" loading="lazy" class="w-full h-64 object-cover object-center transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-5">
+                        <h4 class="font-heading font-bold text-lg text-white">${item.title}</h4>
+                    </div>
+                </div>
+            `).join('');
+
+            function openPanelLightbox(idx) {
+                if (!modal || !modalImg || !modalCaption) return;
+                const state = window.tgLightboxState;
+                state.source = 'panels';
+                state.panelIndex = (idx + panelData.length) % panelData.length;
+                const item = panelData[state.panelIndex];
+                modalImg.src = item.src;
+                modalImg.alt = item.title;
+                modalCaption.textContent = item.title;
+                modal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            slider.querySelectorAll('.gallery-item').forEach((card, i) => {
+                card.addEventListener('click', () => openPanelLightbox(i));
+            });
+
+            function getStep() {
+                const firstCard = slider.querySelector('.gallery-item');
+                return firstCard ? firstCard.offsetWidth + 24 : 360;
+            }
+
+            if (nextBtn) nextBtn.addEventListener('click', () => slider.scrollBy({ left: getStep(), behavior: 'smooth' }));
+            if (prevBtn) prevBtn.addEventListener('click', () => slider.scrollBy({ left: -getStep(), behavior: 'smooth' }));
         })();
 
         // Clients & OEM cards click-to-zoom toggle

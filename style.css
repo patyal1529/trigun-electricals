@@ -1,5 +1,5 @@
 /* TriGun Electricals — Final Synced Stylesheet
-- Soft Slate-Light Theme + Full-Bleed White Header + Alternating Dark/Light Cards + 3-Card Gallery Slider
+- Soft Slate-Light Theme + Full-Bleed White Header + Alternating Dark/Light Cards + 3-Card Gallery Sliders
  */
 
 :root {
@@ -314,7 +314,9 @@ footer p {
 
 /* Keep filtered-out cards hidden regardless of slider display rules */
 #gallery-slider > .gallery-item.hidden,
-#gallery-slider > .gallery-item.is-filtered-out {
+#gallery-slider > .gallery-item.is-filtered-out,
+#panel-gallery-slider > .gallery-item.hidden,
+#panel-gallery-slider > .gallery-item.is-filtered-out {
     display: none !important;
 }
 
@@ -347,13 +349,19 @@ footer p {
     padding: 1.25rem 1.5rem 1.25rem 1.25rem !important;
 }
 
+/* Clean photo-only cards for Control Panel Gallery (no overlay/text labels) */
+#panel-gallery-slider .gallery-item > div,
+#panel-gallery-slider .gallery-item h4 {
+    display: none !important;
+}
+
 .gallery-item h4 {
     color: #FFFFFF !important;
     line-height: 1.25 !important;
     margin-top: 0.25rem !important;
 }
 
-/* Gallery 3-card horizontal slider */
+/* Gallery 3-card horizontal sliders */
 .no-scrollbar::-webkit-scrollbar {
     display: none;
 }
@@ -363,19 +371,22 @@ footer p {
     scrollbar-width: none;
 }
 
-#gallery-slider > .gallery-item {
+#gallery-slider > .gallery-item,
+#panel-gallery-slider > .gallery-item {
     flex: 0 0 100% !important;
     scroll-snap-align: start;
 }
 
 @media (min-width: 640px) {
-    #gallery-slider > .gallery-item {
+    #gallery-slider > .gallery-item,
+    #panel-gallery-slider > .gallery-item {
         flex: 0 0 calc((100% - 1.5rem) / 2) !important;
     }
 }
 
 @media (min-width: 1024px) {
-    #gallery-slider > .gallery-item {
+    #gallery-slider > .gallery-item,
+    #panel-gallery-slider > .gallery-item {
         flex: 0 0 calc((100% - 3rem) / 3) !important;
     }
 }
@@ -395,7 +406,9 @@ footer p {
 }
 
 #gallery-prev,
-#gallery-next {
+#gallery-next,
+#panel-prev,
+#panel-next {
     background-color: #FFFFFF;
     color: #0F172A;
     border-color: #CBD5E1;
