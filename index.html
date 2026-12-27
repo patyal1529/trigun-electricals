@@ -126,8 +126,8 @@
         }
         .tg-elec-title {
             font-weight: 800;
-            font-size: 1.35rem;
-            letter-spacing: 0.14em;
+            font-size: 1.1rem;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
             background: linear-gradient(90deg, #FF7A00 0%, #0F172A 54%, #1D2EA8 100%);
             -webkit-background-clip: text;
@@ -137,28 +137,42 @@
         @media (min-width: 640px) {
             .tg-elec-title {
                 font-size: 1.65rem;
+                letter-spacing: 0.14em;
             }
         }
         .tg-elec-underline {
-            height: 3px;
+            height: 2.5px;
             width: 100%;
-            margin-top: 5px;
+            margin-top: 3px;
             border-radius: 9999px;
             background: linear-gradient(90deg, #FF7A00 0%, #1D2EA8 72%, #DC2626 100%);
+        }
+        @media (min-width: 640px) {
+            .tg-elec-underline {
+                height: 3px;
+                margin-top: 5px;
+            }
         }
         /* Slogan Capsule: Your Safety Our Priority */
         .tg-slogan-capsule {
             position: relative;
             display: inline-flex;
             align-items: center;
-            gap: 0.65rem;
-            padding: 0.55rem 1.35rem;
+            gap: 0.35rem;
+            padding: 0.22rem 0.6rem;
             border-radius: 9999px;
             background: linear-gradient(120deg, #0F172A 0%, #172554 60%, #1E293B 100%);
             border: 1px solid rgba(255, 122, 0, 0.55);
-            box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.55);
+            box-shadow: none;
             overflow: hidden;
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        @media (min-width: 640px) {
+            .tg-slogan-capsule {
+                gap: 0.65rem;
+                padding: 0.55rem 1.35rem;
+                box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.55);
+            }
         }
         .tg-slogan-capsule::after {
             content: "";
@@ -194,25 +208,25 @@
     <div id="tg-header-wrapper" style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 9999; background: #FFFFFF;">
         <header class="glass-nav !bg-white !backdrop-blur-none border-b border-slate-200 shadow-sm w-full overflow-hidden">
             <div class="w-full max-w-none px-3 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-24 py-2 gap-3">
-                    <!-- Left: Logo + Styled Electricals Lockup + Slogan -->
-                    <a href="#home" class="flex items-center gap-3.5 shrink-0 min-w-0 group">
-                        <img src="logo.png" alt="TriGun Electricals Logo" class="h-16 sm:h-20 w-auto max-w-[140px] sm:max-w-[180px] object-contain shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <div class="flex justify-between items-center min-h-[96px] sm:h-24 py-2 gap-3">
+                    <!-- Left: Logo + Electricals + Slogan Below on Mobile (Inline on Desktop) -->
+                    <a href="#home" class="flex items-center gap-3 shrink-0 min-w-0 group">
+                        <img src="logo.png" alt="TriGun Electricals Logo" class="h-14 sm:h-20 w-auto max-w-[115px] sm:max-w-[180px] object-contain shrink-0 transition-transform duration-300 group-hover:scale-105">
 
-                        <div class="flex items-center gap-3 xl:gap-4 min-w-0">
+                        <div class="flex flex-col xl:flex-row xl:items-center gap-1 xl:gap-4 min-w-0">
                             <!-- Normal Styled 'Electricals' -->
                             <div class="tg-elec-lockup shrink-0">
                                 <span class="font-heading tg-elec-title">Electricals</span>
                                 <span class="tg-elec-underline"></span>
                             </div>
 
-                            <!-- Slogan Only: Your Safety Our Priority -->
-                            <div class="hidden xl:flex tg-slogan-capsule shrink-0">
-                                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                            <!-- Slogan: Below Electricals on Mobile, Capsule on Desktop -->
+                            <div class="flex tg-slogan-capsule shrink-0">
+                                <span class="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0">
                                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FACC15] opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FACC15]"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-[#FACC15]"></span>
                                 </span>
-                                <span class="font-heading font-bold text-xs tracking-[0.14em] uppercase text-white whitespace-nowrap">
+                                <span class="font-heading font-bold text-[9px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] uppercase text-white whitespace-nowrap">
                                     Your Safety Our Priority
                                 </span>
                             </div>

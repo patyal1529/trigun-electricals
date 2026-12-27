@@ -140,6 +140,21 @@ body.tg-logo-body {
     left: 160%;
 }
 
+/* Mobile vertical spacing guard when slogan sits below Electricals */
+@media (max-width: 1279px) {
+    #tg-header-wrapper header a[href="#home"] .tg-elec-title {
+        font-size: 1.1rem;
+        letter-spacing: 0.12em;
+    }
+
+    #tg-header-wrapper header a[href="#home"] .tg-slogan-capsule {
+        margin-top: 0.2rem;
+        padding: 0.2rem 0.55rem;
+        gap: 0.35rem;
+        box-shadow: none;
+    }
+}
+
 @media (max-width: 1280px) {
     #tg-header-wrapper nav {
         gap: 0.85rem !important;
