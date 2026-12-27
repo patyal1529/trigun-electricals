@@ -69,6 +69,84 @@ body.tg-logo-body {
     object-fit: contain !important;
 }
 
+/* Clean Styled Electricals Lockup */
+#tg-header-wrapper header a[href="#home"] .tg-elec-lockup {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1;
+}
+
+#tg-header-wrapper header a[href="#home"] .tg-elec-title {
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #FF7A00 0%, #0F172A 54%, #1D2EA8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@media (min-width: 640px) {
+    #tg-header-wrapper header a[href="#home"] .tg-elec-title {
+        font-size: 1.65rem;
+    }
+}
+
+#tg-header-wrapper header a[href="#home"] .tg-elec-underline {
+    height: 3px;
+    width: 100%;
+    margin-top: 5px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #FF7A00 0%, #1D2EA8 72%, #DC2626 100%);
+}
+
+/* Slogan Capsule: Your Safety Our Priority */
+#tg-header-wrapper header a[href="#home"] .tg-slogan-capsule {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 1.35rem;
+    border-radius: 9999px;
+    background: linear-gradient(120deg, #0F172A 0%, #172554 60%, #1E293B 100%);
+    border: 1px solid rgba(255, 122, 0, 0.55);
+    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.55);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#tg-header-wrapper header a[href="#home"] .tg-slogan-capsule::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+
+#tg-header-wrapper header a[href="#home"]:hover .tg-slogan-capsule {
+    transform: translateY(-1px);
+    border-color: #FF7A00;
+    box-shadow: 0 14px 28px -12px rgba(255, 122, 0, 0.45);
+}
+
+#tg-header-wrapper header a[href="#home"]:hover .tg-slogan-capsule::after {
+    left: 160%;
+}
+
+@media (max-width: 1280px) {
+    #tg-header-wrapper nav {
+        gap: 0.85rem !important;
+        font-size: 13px !important;
+    }
+}
+
 #tg-header-wrapper nav a {
     color: #334155 !important;
 }

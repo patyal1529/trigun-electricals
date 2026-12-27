@@ -117,6 +117,75 @@
             max-width: none !important;
             width: 100% !important;
         }
+        /* Clean Styled Electricals Lockup */
+        .tg-elec-lockup {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1;
+        }
+        .tg-elec-title {
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #FF7A00 0%, #0F172A 54%, #1D2EA8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        @media (min-width: 640px) {
+            .tg-elec-title {
+                font-size: 1.65rem;
+            }
+        }
+        .tg-elec-underline {
+            height: 3px;
+            width: 100%;
+            margin-top: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #FF7A00 0%, #1D2EA8 72%, #DC2626 100%);
+        }
+        /* Slogan Capsule: Your Safety Our Priority */
+        .tg-slogan-capsule {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.55rem 1.35rem;
+            border-radius: 9999px;
+            background: linear-gradient(120deg, #0F172A 0%, #172554 60%, #1E293B 100%);
+            border: 1px solid rgba(255, 122, 0, 0.55);
+            box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.55);
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .tg-slogan-capsule::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+        #tg-header-wrapper header a[href="#home"]:hover .tg-slogan-capsule {
+            transform: translateY(-1px);
+            border-color: #FF7A00;
+            box-shadow: 0 14px 28px -12px rgba(255, 122, 0, 0.45);
+        }
+        #tg-header-wrapper header a[href="#home"]:hover .tg-slogan-capsule::after {
+            left: 160%;
+        }
+        @media (max-width: 1280px) {
+            #tg-header-wrapper nav {
+                gap: 0.85rem !important;
+                font-size: 13px !important;
+            }
+        }
     </style>
 </head>
 <body class="tg-body-offset tg-logo-body font-body text-slate-900 antialiased selection:bg-amberPower selection:text-white" style="padding-top: 100px;">
@@ -126,21 +195,32 @@
         <header class="glass-nav !bg-white !backdrop-blur-none border-b border-slate-200 shadow-sm w-full overflow-hidden">
             <div class="w-full max-w-none px-3 sm:px-6 lg:px-8">
                 <div class="flex justify-between items-center h-24 py-2 gap-3">
-                    <!-- Left: Bounded Logo + Brand Name -->
-                    <a href="#home" class="flex items-center gap-3 shrink-0 min-w-0">
-                        <img src="logo.png" alt="TriGun Electricals Logo" class="h-16 sm:h-20 w-auto max-w-[140px] sm:max-w-[180px] object-contain shrink-0">
-                        <div class="leading-tight min-w-0">
-                            <span class="font-heading font-extrabold text-2xl sm:text-3xl leading-none block tracking-tight">
-                                <span class="text-amberPower">Tri</span><span class="text-blue-800">Gun</span>
-                            </span>
-                            <span class="font-heading font-semibold text-[11px] tracking-[0.2em] text-slate-600 uppercase block mt-0.5">
-                                Electricals
-                            </span>
+                    <!-- Left: Logo + Styled Electricals Lockup + Slogan -->
+                    <a href="#home" class="flex items-center gap-3.5 shrink-0 min-w-0 group">
+                        <img src="logo.png" alt="TriGun Electricals Logo" class="h-16 sm:h-20 w-auto max-w-[140px] sm:max-w-[180px] object-contain shrink-0 transition-transform duration-300 group-hover:scale-105">
+
+                        <div class="flex items-center gap-3 xl:gap-4 min-w-0">
+                            <!-- Normal Styled 'Electricals' -->
+                            <div class="tg-elec-lockup shrink-0">
+                                <span class="font-heading tg-elec-title">Electricals</span>
+                                <span class="tg-elec-underline"></span>
+                            </div>
+
+                            <!-- Slogan Only: Your Safety Our Priority -->
+                            <div class="hidden xl:flex tg-slogan-capsule shrink-0">
+                                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FACC15] opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FACC15]"></span>
+                                </span>
+                                <span class="font-heading font-bold text-xs tracking-[0.14em] uppercase text-white whitespace-nowrap">
+                                    Your Safety Our Priority
+                                </span>
+                            </div>
                         </div>
                     </a>
 
                     <!-- Right: Nav Links + Phone CTA -->
-                    <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-semibold text-slate-700 shrink-0">
+                    <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-semibold text-slate-700 shrink-0">
                         <a href="#home" class="hover:text-amberPower transition whitespace-nowrap">Home</a>
                         <a href="#services" class="hover:text-amberPower transition whitespace-nowrap">Services</a>
                         <a href="#detailed-solutions" class="hover:text-amberPower transition whitespace-nowrap">Details</a>
@@ -1116,9 +1196,6 @@
             slider.innerHTML = panelData.map(item => `
                 <div class="gallery-item group relative overflow-hidden rounded-2xl border border-slate-300 bg-white cursor-pointer shadow-sm shrink-0 w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] snap-start">
                     <img src="${item.src}" alt="${item.title}" loading="lazy" class="w-full h-64 object-cover object-center transition duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-5">
-                        <h4 class="font-heading font-bold text-lg text-white">${item.title}</h4>
-                    </div>
                 </div>
             `).join('');
 
