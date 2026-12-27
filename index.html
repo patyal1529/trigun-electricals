@@ -43,6 +43,7 @@
       "openingHours": "Mo-Su 00:00-23:59",
       "contactPoint": [
         { "@type": "ContactPoint", "telephone": "+91-98772-21196", "contactType": "customer service" },
+        { "@type": "ContactPoint", "telephone": "+91-172-2970142", "contactType": "customer service" },
         { "@type": "ContactPoint", "telephone": "+91-98881-15104", "contactType": "emergency" }
       ]
     }
@@ -86,7 +87,7 @@
         }
         /* Top offset for fixed white navbar (top utility bar removed) */
         @media (min-width: 640px) {
-            body.tg-body-offset { padding-top: 100px !important; }
+            body.tg-body-offset { padding-top: 112px !important; }
         }
         body.tg-logo-body {
             background-color: #E9EEF4;
@@ -194,6 +195,11 @@
         #tg-header-wrapper header a[href="#home"]:hover .tg-slogan-capsule::after {
             left: 160%;
         }
+        @media (max-width: 1279px) {
+            #tg-header-wrapper header a[href="#home"] .tg-elec-lockup {
+                margin-top: 0.15rem;
+            }
+        }
         @media (max-width: 1280px) {
             #tg-header-wrapper nav {
                 gap: 0.85rem !important;
@@ -202,25 +208,19 @@
         }
     </style>
 </head>
-<body class="tg-body-offset tg-logo-body font-body text-slate-900 antialiased selection:bg-amberPower selection:text-white" style="padding-top: 100px;">
+<body class="tg-body-offset tg-logo-body font-body text-slate-900 antialiased selection:bg-amberPower selection:text-white" style="padding-top: 112px;">
 
     <!-- Smart Auto-Hide FULL-BLEED WHITE Navbar -->
     <div id="tg-header-wrapper" style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 9999; background: #FFFFFF;">
         <header class="glass-nav !bg-white !backdrop-blur-none border-b border-slate-200 shadow-sm w-full overflow-hidden">
             <div class="w-full max-w-none px-3 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center min-h-[96px] sm:h-24 py-2 gap-3">
-                    <!-- Left: Logo + Electricals + Slogan Below on Mobile (Inline on Desktop) -->
+                <div class="flex justify-between items-center min-h-[96px] sm:h-auto sm:py-2.5 gap-3">
+                    <!-- Left: Logo + Slogan on Top, Electricals Below -->
                     <a href="#home" class="flex items-center gap-3 shrink-0 min-w-0 group">
                         <img src="logo.png" alt="TriGun Electricals Logo" class="h-14 sm:h-20 w-auto max-w-[115px] sm:max-w-[180px] object-contain shrink-0 transition-transform duration-300 group-hover:scale-105">
 
-                        <div class="flex flex-col xl:flex-row xl:items-center gap-1 xl:gap-4 min-w-0">
-                            <!-- Normal Styled 'Electricals' -->
-                            <div class="tg-elec-lockup shrink-0">
-                                <span class="font-heading tg-elec-title">Electricals</span>
-                                <span class="tg-elec-underline"></span>
-                            </div>
-
-                            <!-- Slogan: Below Electricals on Mobile, Capsule on Desktop -->
+                        <div class="flex flex-col items-start gap-1.5 min-w-0">
+                            <!-- Top: Slogan Capsule -->
                             <div class="flex tg-slogan-capsule shrink-0">
                                 <span class="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0">
                                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FACC15] opacity-75"></span>
@@ -229,6 +229,12 @@
                                 <span class="font-heading font-bold text-[9px] sm:text-xs tracking-[0.1em] sm:tracking-[0.14em] uppercase text-white whitespace-nowrap">
                                     Your Safety Our Priority
                                 </span>
+                            </div>
+
+                            <!-- Bottom: Styled 'Electricals' -->
+                            <div class="tg-elec-lockup shrink-0">
+                                <span class="font-heading tg-elec-title">Electricals</span>
+                                <span class="tg-elec-underline"></span>
                             </div>
                         </div>
                     </a>
@@ -271,7 +277,7 @@
     </div>
 
     <!-- Hero Section -->
-    <section id="home" class="hero-section relative py-24 lg:py-32 overflow-hidden scroll-mt-[108px]">
+    <section id="home" class="hero-section relative py-24 lg:py-32 overflow-hidden scroll-mt-[116px]">
         <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/65 to-blue-950/40"></div>
         <div class="absolute inset-0 grid-pattern"></div>
 
@@ -315,7 +321,7 @@
                         <div class="p-4 rounded-xl bg-slate-50 border border-orange-500/25 flex items-center justify-between">
                             <div>
                                 <p class="text-xs text-slate-500">Surveillance Expertise</p>
-                                <p class="font-heading text-2xl font-extrabold text-slate-900">5+ Years</p>
+                                <p class="font-heading text-2xl font-extrabold text-slate-900">10+ Years</p>
                             </div>
                             <i class="fa-solid fa-video text-amberPower text-2xl"></i>
                         </div>
@@ -337,7 +343,7 @@
     </section>
 
     <!-- Services Overview Cards (01-06 using the 6 site execution photos) -->
-    <section id="services" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[108px]">
+    <section id="services" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[116px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mb-12">
                 <span class="text-amberPower font-semibold tracking-widest uppercase text-xs">Core Capabilities</span>
@@ -456,7 +462,7 @@
                                 <span class="text-blue-800 mr-1.5">.</span> Residential and House &amp; Electrical Execution
                             </h3>
                             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                                Cable Routing, Dressing, Termination &amp; Testing.
+                               
                             </p>
                         </div>
                         <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-800 mt-4">
@@ -469,7 +475,7 @@
     </section>
 
     <!-- Full Document Specifications -->
-    <section id="detailed-solutions" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[108px]">
+    <section id="detailed-solutions" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[116px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <span class="text-blue-800 font-semibold tracking-widest uppercase text-xs">Technical Scope</span>
@@ -556,7 +562,7 @@
                         <i class="fa-solid fa-video text-blue-800"></i> CCTV Camera Installation &amp; Maintenance Contracts
                     </h3>
                     <p class="text-slate-700 leading-relaxed mb-3">
-                        Contract and commercial/residential CCTV installation for large buildings, offices, and homes backed by <strong class="text-slate-900">5+ years of experience</strong>.
+                        Contract and commercial/residential CCTV installation for large buildings, offices, and homes backed by <strong class="text-slate-900">10+ years of experience</strong>.
                     </p>
                     <p class="text-slate-600 leading-relaxed">
                         Full ongoing maintenance, <strong class="text-blue-800">24x7 on-call IT engineer support</strong>, surveillance hardware guidance, and priority minimum attendance time for contract clients.
@@ -567,7 +573,7 @@
     </section>
 
     <!-- Project Gallery (37 Photos: assets/gallery/1.jpg to 37.jpg + Control Panels p1.png to p10.png) -->
-    <section id="gallery" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[108px]">
+    <section id="gallery" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[116px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <span class="text-amberPower font-semibold tracking-widest uppercase text-xs">Portfolio</span>
@@ -592,7 +598,7 @@
                 </button>
             </div>
 
-            <!-- Control Panels Dedicated Gallery Section (p1.png to p10.png) -->
+            <!-- Control Panels Dedicated Gallery Section (p1.png to p13.png) -->
             <div class="mt-16 pt-12 border-t border-slate-300/80">
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <span class="text-blue-800 font-semibold tracking-widest uppercase text-xs">LT / HT Panels</span>
@@ -645,7 +651,7 @@
     </div>
 
     <!-- Why Choose Us -->
-    <section id="why-us" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[108px]">
+    <section id="why-us" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[116px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
                 <span class="text-amberPower font-semibold uppercase tracking-widest text-xs">Your Safety, Our Priority</span>
@@ -675,7 +681,7 @@
 
             <div class="bg-white border border-orange-500/30 rounded-2xl p-8 space-y-6 shadow-lg">
                 <div class="border-b border-slate-200 pb-4">
-                    <span class="font-heading text-4xl font-extrabold text-amberPower">5+</span>
+                    <span class="font-heading text-4xl font-extrabold text-amberPower">10+</span>
                     <p class="text-slate-600 text-sm mt-1">Years delivering CCTV, IT networking &amp; electrical contracts.</p>
                 </div>
                 <div class="border-b border-slate-200 pb-4">
@@ -691,7 +697,7 @@
     </section>
 
     <!-- Clients & Approved OEM Brands -->
-    <section id="clients" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[108px]">
+    <section id="clients" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[116px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mb-12">
                 <span class="text-amberPower font-semibold tracking-widest uppercase text-xs">Trusted Track Record</span>
@@ -893,7 +899,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[108px]">
+    <section id="contact" class="py-20 bg-[#DCE4EE] border-t border-slate-300/80 scroll-mt-[116px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <span class="text-amberPower font-semibold uppercase tracking-widest text-xs">Free Consultation</span>
@@ -911,6 +917,7 @@
                     <div class="bg-white border border-blue-500/20 p-6 rounded-2xl shadow-sm">
                         <h4 class="font-heading font-bold text-slate-900 mb-1"><i class="fa-solid fa-phone text-blue-800 mr-2"></i>Phone Lines</h4>
                         <p class="text-slate-700">General: <a href="tel:+919877221196" class="text-amberPower font-semibold hover:underline">+91-98772-21196</a></p>
+                        <p class="text-slate-700">Landline: <a href="tel:+911722970142" class="text-blue-800 font-semibold hover:underline">+91-172-2970142</a></p>
                         <p class="text-slate-700">24x7 Emergency: <a href="tel:+919888115104" class="text-red-700 font-semibold hover:underline">+91-98881-15104</a></p>
                     </div>
                     <div class="bg-white border border-orange-500/20 p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4 shadow-sm">

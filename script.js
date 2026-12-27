@@ -132,8 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Dedicated Control Panel Gallery (assets/panels/p1.png to p10.png) + 5s Auto-Slider
-    const PANEL_FILES = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'];
+    // 3. Dedicated Control Panel Gallery (assets/panels/p1.png to p13.png) + 5s Auto-Slider
+    const PANEL_FILES = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13'];
     const panelSlider = document.getElementById('panel-gallery-slider');
     const panelPrev = document.getElementById('panel-prev');
     const panelNext = document.getElementById('panel-next');
