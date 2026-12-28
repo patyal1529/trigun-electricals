@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Favicon / App Icons -->
+    <link rel="icon" type="image/png" href="logo.png?v=1">
+    <link rel="apple-touch-icon" href="logo.png?v=1">
+
     <!-- Local SEO Meta Tags: Mohali, Chandigarh & Panchkula -->
     <title>TriGun Electricals | Electrical, Control Panels, IT Cabling & CCTV in Mohali, Chandigarh & Panchkula</title>
     <meta name="description" content="TriGun Electricals provides commercial, residential & industrial electrical services, ISO house wiring, LT/HT control panels, IT network cabling, biometric access control & CCTV installation in Mohali, Chandigarh & Panchkula. 24x7 Emergency: +91-98881-15104.">
@@ -78,7 +82,7 @@
         }
     </script>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=final">
     <style>
         :root {
             --tg-orange: #FF7A00;
@@ -462,7 +466,7 @@
                                 <span class="text-blue-800 mr-1.5">.</span> Residential and House &amp; Electrical Execution
                             </h3>
                             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                               
+                                Cable Routing, Dressing, Termination &amp; Testing.
                             </p>
                         </div>
                         <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-800 mt-4">
@@ -572,7 +576,7 @@
         </div>
     </section>
 
-    <!-- Project Gallery (37 Photos: assets/gallery/1.jpg to 37.jpg + Control Panels p1.png to p10.png) -->
+    <!-- Project Gallery (37 Photos: assets/gallery/1.jpg to 37.jpg + Control Panels p1.png to p13.png) -->
     <section id="gallery" class="py-20 bg-[#EDF2F7] border-t border-slate-300/80 scroll-mt-[116px]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
@@ -1001,6 +1005,34 @@
 
     <script src="script.js"></script>
     <script>
+        // Submit Inquiry -> open WhatsApp with prefilled quote details
+        (function () {
+            const form = document.getElementById('contact-form');
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = form.querySelector('input[type="text"]')?.value.trim() || '';
+                const phone = form.querySelector('input[type="tel"]')?.value.trim() || '';
+                const service = document.getElementById('service-select')?.value || '';
+                const details = form.querySelector('textarea')?.value.trim() || '';
+
+                const text = [
+                    'Hello TriGun Electricals, I would like a free quote:',
+                    'Name: ' + name,
+                    'Phone: ' + phone,
+                    'Service: ' + service,
+                    'Details: ' + details
+                ].join('\n');
+
+                const waUrl = 'https://wa.me/919877221196?text=' + encodeURIComponent(text);
+                const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+                if (!opened) {
+                    window.location.href = waUrl;
+                }
+            });
+        })();
+
         // Scroll smart-hide for navbar (never sticks awkwardly while reading, reappears on scroll up)
         (function () {
             const headerWrapper = document.getElementById('tg-header-wrapper');
@@ -1197,7 +1229,7 @@
             slider.addEventListener('mouseleave', () => { autoSlide = setInterval(slideNext, 5000); });
         })();
 
-        // Dedicated Control Panel Gallery (assets/panels/p1.png to p10.png)
+        // Dedicated Control Panel Gallery (assets/panels/p1.png to p13.png)
         (function () {
             const slider = document.getElementById('panel-gallery-slider');
             const prevBtn = document.getElementById('panel-prev');
@@ -1207,7 +1239,7 @@
             const modalCaption = document.getElementById('lightbox-caption');
             if (!slider) return;
 
-            const PANEL_FILES = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'];
+            const PANEL_FILES = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13'];
             const panelData = PANEL_FILES.map((name, idx) => ({
                 src: `assets/panels/${name}.png`,
                 title: `Control Panel ${idx + 1}`
